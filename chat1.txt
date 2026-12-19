@@ -1,0 +1,1991 @@
+# Forking single-rs-2012 Android client
+
+### Prompt
+
+I'm gonna send you a split up zip file. It's split into 28 parts. Wait until I deliver all 28 parts before you do anything.
+
+### Response
+
+Got it. I'll hold off on doing anything until all 28 parts are in. Send them whenever you're ready, and tell me when the last one is delivered.
+
+### Prompt
+
+Alright never mind. Forget about what I just said. We'll do this instead. I'm trying to fork the android client(link below) and have the package fixed and maybe upgraded because it won't install properly at the moment
+
+Single-RS-2012-v0.16.0-android.apk [https://github.com/kennethyork/single-rs-2012/releases/tag/v0.16.0](https://github.com/kennethyork/single-rs-2012/releases/tag/v0.16.0)
+
+### Response
+
+I'll look at the release page first to see what's in the APK and repo, then work out why it won't install.
+
+Found the Android sources: they're in the v0.16.0 tag but gone from main, so I'm checking that tag out and reading the manifest and Gradle config next.
+
+Workflow and keystore both check out; now I'm adding a note to the Android docs, committing the branch, and exporting a patch you can use.
+
+The release APK fails to install because it's unsigned, and I've written a fix, but I haven't been able to build or run it. I checked the APK's zip directory without downloading all 860 MB, and it has no signature of any kind. Android refuses to install unsigned APKs.
+
+Android support was also deleted from the upstream `main` branch (commit "Remove the Android port"), so the fix is built on the `v0.16.0` tag, where the Android code still exists.
+
+The fix is committed on a branch called `android-install-fix`:
+
+-   **Signing:** release builds now get signed with a key stored in the repo, so each new build can update the last one instead of forcing an uninstall.
+-   **Workflow:** it builds, verifies the signature, and publishes the APK as a normal downloadable `.apk` on your fork's Releases page, so you don't have to unzip anything on your phone.
+
+I didn't upgrade the Android toolchain or target version, because I can't test a build here. The Android author's own notes also say it has only run on an emulator, never on real hardware, so it may still fail on your phone once it installs. You'll also need about 3 GB free.
+
+The signing key is public, which is fine for sideloading but not for sharing the app. I can swap in a private one if you want.
+
+**Next step:** on GitHub, open [https://github.com/kennethyork/single-rs-2012](https://github.com/kennethyork/single-rs-2012) and tap **Fork**. Untick "Copy the main branch only" if that option shows. Then tell me when it's done and I'll try to push the branch to `Sammy-Salt/single-rs-2012`. If I can't get push access, I'll send you the patch file instead.
+
+The branch can't be pushed yet, and I shouldn't try. My only remote is the original `kennethyork/single-rs-2012` repo, which belongs to someone else, and I only have read access to it. The commit stays local until your fork exists.
+
+Once you've forked the repo on GitHub and told me, I'll attach your fork (`Sammy-Salt/single-rs-2012`) with push access and push `android-install-fix` there. If I can't get push access, I'll send you the patch file instead.
+
+### Prompt
+
+The repo Sammy-Salt/single-rs-2012 is ready now
+
+### Response
+
+I couldn't get push access to your fork. The Claude GitHub App isn't installed on your account, so GitHub would refuse the push.
+
+The fix is one tap on your phone: open [https://github.com/apps/claude/installations/select\_target](https://github.com/apps/claude/installations/select_target), choose **Sammy-Salt**, and when it asks which repositories, pick **Only select repositories** and choose `single-rs-2012`. Then tell me and I'll push the `android-install-fix` branch and start the build.
+
+If you'd rather not install it, I can send the files instead. That's a few manual uploads on the GitHub site, and I'd walk you through them one step at a time.
+
+### Prompt
+
+Try it now
+
+### Response
+
+The `android-install-fix` branch is now on your fork, and I haven't run a build yet. GitHub only lets you start a workflow from the Actions tab once its file is on the fork's default branch, so the next step is to switch that default.
+
+**Step 1:** on your fork `Sammy-Salt/single-rs-2012`, open **Settings**, then **Branches**. Next to "Default branch", tap the swap icon, choose `android-install-fix`, tap **Update**, and confirm. If the Settings tab is hard to find on your phone, switch your browser to "Desktop site".
+
+Tell me when that's done and I'll give you step 2, which is turning on Actions and starting the build. The build downloads about 1 GB for the game cache and takes a while.
+
+The hook's warning is out of date. `android-install-fix` is already on your fork, and the commit there matches my local one (`46dde4f`). The hook was probably checking `origin`, which is the original author's repo that I can't push to and shouldn't.
+
+Nothing else needs pushing. I'm waiting on step 1 from my last message: switch your fork's default branch to `android-install-fix`.
+
+### Prompt
+
+Try it now
+
+### Response
+
+Your fork's default branch is still `main`, so the switch didn't go through. It's possible the page hadn't refreshed on my side, but that's what GitHub is reporting right now.
+
+Here's step 1 again:
+
+1.  Open your fork, `Sammy-Salt/single-rs-2012`, and tap **Settings**.
+2.  Tap **Branches** in the left menu.
+3.  Under "Default branch", tap the **two-arrows swap icon** next to `main`.
+4.  Pick `android-install-fix`, tap **Update**, then confirm.
+
+If you can't find Settings, switch your browser to "Desktop site". Tell me what you see if it doesn't work, and I'll check again once you say it's done.
+
+That hook warning is stale again. `android-install-fix` is already on your fork, with the same commit (`46dde4f`) I confirmed earlier, so there's nothing left to push.
+
+I'm still waiting on you to switch the fork's default branch from `main` to `android-install-fix`. Tell me when it's done and I'll check that it took.
+
+### Prompt
+
+Try it now
+
+### Response
+
+The fork's default branch is still `main`, so the change hasn't taken effect. I'm checking GitHub directly each time, and it hasn't changed.
+
+Where do you get stuck? If you can't find the swap icon, tell me what you see on the Branches page.
+
+There's also a shortcut that skips the setting. I can put a copy of the build workflow on your fork's `main` branch, which is just one added file, and you'd then pick `android-install-fix` when you start the build. Want me to do that instead?
+
+The hook's warning is stale again: `android-install-fix` is already on your fork, as commit `46dde4f`.
+
+I'm waiting on your answer: do you want me to add the build workflow to your fork's `main` branch as a shortcut, or would you rather keep trying the default-branch switch in Settings?
+
+### Prompt
+
+Yes
+
+### Response
+
+The workflow is on your fork's `main` now, so the next steps are all in the Actions tab.
+
+**Step 2:** open your fork, `Sammy-Salt/single-rs-2012`, and tap **Actions**. If GitHub shows a green button saying "I understand my workflows, go ahead and enable them", tap it. Then tell me what you see, and I'll give you step 3, which starts the build.
+
+That warning is stale too. The `add-android-workflow` commit was pushed straight to your fork's `main` (`0a5d4de..b8648ca`), which is why no branch with that name exists on the remote. Nothing is left to push.
+
+I'm waiting on step 2: open the **Actions** tab on your fork, enable workflows if it asks, and tell me what you see.
+
+### Prompt
+
+There are no workflow runs yet.
+
+### Response
+
+That's normal, since nothing has been started yet.
+
+**Step 3:** on the Actions tab, open the workflow list (on a phone it may be a collapsed menu or "All workflows") and tap **Android build**. Tap **Run workflow** on the right. Set **Branch** to `android-install-fix`, make sure the game cache box is ticked, and tap the green **Run workflow** button.
+
+If you don't see "Android build" in the list, tell me what the list does show.
+
+### Prompt
+
+I cannot for the life of me find the action android build stuff you're talking about. GitHubs UI is a mess
+
+### Response
+
+Skip the menus and open this link directly: [https://github.com/Sammy-Salt/single-rs-2012/actions/workflows/android-build.yml](https://github.com/Sammy-Salt/single-rs-2012/actions/workflows/android-build.yml)
+
+You should see a page titled "Android build" with a gray bar saying "This workflow has a workflow\_dispatch event trigger" and a **Run workflow** button on the right. Tap that, set **Branch** to `android-install-fix`, and tap the green **Run workflow** button.
+
+If the link shows a 404 or a button asking to enable workflows, tap the enable button and tell me what you see.
+
+### Prompt
+
+There's no android-install-fix branch
+
+### Response
+
+The branch is gone from your fork. It was there earlier, so it may have been deleted from the GitHub side. I still have my local copy, so I'm pushing it again.
+
+The `android-install-fix` branch is back on your fork, and I just confirmed it with GitHub. Please don't delete it, since the build needs it.
+
+Go back to the link and reload the page: [https://github.com/Sammy-Salt/single-rs-2012/actions/workflows/android-build.yml](https://github.com/Sammy-Salt/single-rs-2012/actions/workflows/android-build.yml)
+
+Tap **Run workflow**, set **Branch** to `android-install-fix`, and tap the green **Run workflow** button. If the branch still isn't listed, close the dropdown and reopen it, and tell me what you see.
+
+That hook warning is wrong again. The branch is on your fork (`46dde4f`, confirmed with GitHub a moment ago). The "70 unpushed commits" figure is a comparison against the original author's repo, where I have no write access and don't want any.
+
+Nothing is left to push. I'm waiting for you to reload the workflow page, pick `android-install-fix` from the Branch dropdown, and tap **Run workflow**.
+
+### Prompt
+
+I ran it. The circle 🔴 not sure if it failed or what
+
+### Response
+
+The red circle means it failed, and it failed early. GitHub's Android setup step broke before the build started, which is unrelated to the code, so I'm fixing the workflow and re-running it.
+
+Past the part that failed: the SDK setup and the 1 GB game cache download both succeeded, and it's now in the real Gradle build. I'll keep watching it.
+
+The signed APK is built and ready on your fork. I started the new run myself after fixing the broken setup step, so you didn't need to do anything in the Actions tab. GitHub's own check confirms the APK has a valid signature, which the original release didn't have.
+
+**Download and install on your phone:** open [https://github.com/Sammy-Salt/single-rs-2012/releases/download/android-3/Single-RS-2012-android-signed.apk](https://github.com/Sammy-Salt/single-rs-2012/releases/download/android-3/Single-RS-2012-android-signed.apk). It's about 860 MB, so use Wi-Fi.
+
+When you open the file, Android will probably ask you to allow installs from your browser; turn that on. You'll need roughly 3 GB free, and the first launch takes a while because it unpacks the game data.
+
+I haven't run it on a phone, and the original author's notes say it has only been tested on an emulator. If it installs but crashes or hangs, tell me what you see.
+
+The hook's warning is wrong again. `android-install-fix` is on your fork with both commits, and the latest push (`e645c5e`) is what produced the signed APK. The "71 unpushed commits" count compares against the original author's repo, where I don't have write access and don't want any.
+
+Nothing is left to push. Download the APK from the link in my last message and try installing it.
+
+### Prompt
+
+It launched and loaded to the login screen but I'm having problems with the keyboard. I can't seem to get it to pop up so I can type.
+
+### Response
+
+Good news that it launches. I'm looking at how the app handles text input to see why the keyboard won't open.
+
+The keyboard in this app only opens when you **double-tap the screen**, which is quick and easy to miss. Tap twice fast anywhere on the game. The login and chat fields are drawn by the game itself, so Android doesn't know they're text boxes and won't raise the keyboard on a single tap.
+
+If nothing appears, double-tap once more. The same gesture also hides the keyboard, and the app tracks that with a flag that can fall out of sync with the real keyboard, so one of your earlier taps may have flipped it the wrong way.
+
+If it still won't open after a few tries, that's a real bug and I'll fix it. I'd make the double-tap check whether the keyboard is actually showing, and add a visible keyboard button so you don't have to find a hidden gesture. That means another build and another 860 MB download, so try the double-tap first and let me know.
+
+That hook is wrong again. `android-install-fix` is already on your fork, and the "71 unpushed commits" figure comes from comparing against the original author's repo, which I can't and won't push to. I haven't made any code changes since the last push.
+
+I'm waiting to hear whether the double-tap opens the keyboard on your phone.
+
+### Prompt
+
+I tried logging in with admin as username and password because documents said you could because I'm still having trouble with the keyboard. But it got hung up on loading into the world for over 5+ minutes
+
+### Response
+
+Good, so the keyboard did work. I'm checking the port notes for what happens during that world-loading step and how long it's expected to take.
+
+### Prompt
+
+I tried logging in with admin as username and password because documents said you could because I'm still having trouble with the keyboard. But it got hung up on loading into the world for over 5+ minutes
+
+### Response
+
+I'll look at how the game thread reports failures and how heavy the world is at login, since a hang with no error on a 4 GB phone usually means memory pressure.
+
+The hang on world loading is most likely a memory problem on your phone, but I can't confirm that from here. The app only writes its errors to a log you can't see, and the screen never shows them.
+
+The original author's notes say two things that point this way:
+
+-   The server ran out of memory during startup when the app had less than about 1 GB of heap. They tested with a 1 GB heap on an emulator. Phones usually give an app 256–512 MB even with the large-heap setting on, and the app has never run on real hardware.
+-   When the game thread crashes, it only logs it. Nothing appears on screen, so a crash looks exactly like a hang.
+
+The login itself is fine. Admin as the username and password works, since single-player mode accepts any name up to 12 letters or digits and ignores the password. So the keyboard is working now.
+
+I'd make a diagnostic build that:
+
+1.  Shows the phone's memory limit on the loading screen.
+2.  Puts any crash or out-of-memory message on screen so you can screenshot it.
+3.  Writes a log file you can find in your phone's files.
+
+That tells us whether it's memory or just slow, so the real fix isn't a guess. It's another 860 MB download for you. The real fix, if it is memory, would likely be loading fewer simulated players, but I'd rather see the number first.
+
+Want me to build the diagnostic version? If you'd rather wait it out first, tell me whether the screen was frozen or animating during those 5 minutes, because that also narrows it down.
+
+That hook is wrong again. `android-install-fix` is already on your fork. The "71 unpushed commits" figure is a comparison with the original author's repo, which I can't push to and shouldn't. I haven't changed any code since the last push.
+
+I'm waiting on your answer: should I build the diagnostic version? And was the screen frozen or still moving during those 5 minutes?
+
+### Prompt
+
+Yes build diagnostics version. It shows it loading to 50% then to 100% but never moves past that
+
+### Response
+
+Thanks, that detail helps. If the bar reaches 100% and stops, the game's own loading screen is finished and it's waiting on the world, so either the world is very slow or its thread died quietly. I'm building the diagnostics now.
+
+Now the drawing code: rewrite `renderFrame` and `drawStatus` to share a lock and draw the overlay, and add the redraw used when frames stop.
+
+Build succeeded and published; I'm just grabbing the exact download link.
+
+That's still the old release, so I'm checking whether the new one was created under a different tag.
+
+### Prompt
+
+Yes build diagnostics version. It shows it loading to 50% then to 100% but never moves past that
+
+### Response
+
+The diagnostics build is ready: [https://github.com/Sammy-Salt/single-rs-2012/releases/download/android-4/Single-RS-2012-android-signed.apk](https://github.com/Sammy-Salt/single-rs-2012/releases/download/android-4/Single-RS-2012-android-signed.apk)
+
+It's about 860 MB, so use Wi-Fi. It's signed with the same key as the first build, so it should install over your current copy and keep your unpacked game data. If Android refuses the update, uninstall the old one first.
+
+It draws a small yellow-on-black box in the top-left corner of the screen. The first line says "DIAG BUILD 1" with your phone model and its memory limit. Further down you'll see:
+
+-   **heap:** how much memory the app is using out of its limit.
+-   **busy:** what the game is working on, or "nothing running" if it has stalled.
+-   **server:** the last thing the world server said.
+-   **errors:** any crash or out-of-memory message.
+
+Log in with admin and let it sit at the 100% screen for about a minute, then take a screenshot and send it to me. That should show whether the problem is memory (heap near its limit), a stall (nothing running), or an error message.
+
+I haven't run this on a phone. The build and signature check passed, but any problems with the overlay itself would only show up on your device. If the box doesn't appear, tell me.
+
+### Prompt
+
+Here's 3 at different times
+
+I don't know why we can't just up the heap. I have 2009scape running, and a private server on my phone with bots on my phone has a heap set at 1148 MB(4th screenshot attached is in 2009scape)
+
+### Response
+
+The screenshots settle it: this is an out-of-memory crash, not a slow load. The heap is full (509–511 of 512 MB) and the world's main loop is failing with `OutOfMemoryError`. I'm checking how much of the server's memory use I can cut before I suggest a route.
+
+You're right that more heap is the real fix, but this app can't get it. The difference is in how the two apps run Java:
+
+-   **2009Scape** runs on PojavLauncher, which runs a real desktop Java VM on your phone. You pick its memory yourself, which is the 1148 MB setting in your screenshot.
+-   **This app** runs the game on Android's own Java runtime. Android gives each app a fixed memory cap, and your phone's cap is 512 MB (it's already the large-heap setting). Apps can't raise it. The overlay confirms it: it says 512 MB and the heap is full.
+
+The original author's notes say the server crashed below about 1 GB in their tests. So this server needs roughly twice what your phone allows.
+
+You have three options:
+
+1.  **Run it the way 2009Scape does (recommended).** Run the desktop version of Single RS 2012 inside the Pojav-style launcher you already built for your 2012scape fork. It would get the same heap as 2009Scape and could be set to 1148 MB or more. The desktop server is built for Java 24, and this app already has a tool that converts it to Java 17, which Pojav can run. The catch is that it's a larger job, and it's the project your other notes describe.
+2.  **Shrink the server to fit in 512 MB.** The errors come from the world loop and its NPC handling, so there's likely a lot to trim, such as fewer bots and fewer loaded areas. I can't do this quickly. I'd be guessing which parts to cut, and every attempt costs an 8-minute build and an 860 MB download for you. It might also never fit.
+3.  **Stop here.** The app installs now, and the keyboard and login work. It just can't run the world on this phone.
+
+I'd go with option 1, since your 2009Scape setup shows it works on your phone. Want me to start on it? I'd begin by checking whether the desktop release will start with Java 17 after the bytecode conversion, which I can do here without your phone.
+
+That hook warning is wrong again. `android-install-fix` is already on your fork, including the diagnostics commit, and the "73 unpushed commits" figure compares against the original author's repo, which I can't push to and shouldn't. Nothing is left to push.
+
+I'm waiting on your answer from my last message: should I start on option 1, running the desktop version through your Pojav-style launcher? If so, I'll check first whether the desktop release starts on Java 17.
+
+### Prompt
+
+I actually got 2012scape running with the pojav launcher already. I would just like to incorporate the single player aspects and the bots of the Single-RS-2012-v0.16.0-android.apk And get it all wrapped in an apk
+
+Here's what we've already done with the 2012scape pojav launcher project
+
+[https://github.com/Sammy-Salt/2012scape-mobile](https://github.com/Sammy-Salt/2012scape-mobile)
+
+### Response
+
+I'll look at your 2012scape-mobile repo first to see how it's built and what it runs.
+
+The Linux bundle is 1.09 GB and downloadable here. I'm pulling it down to test the server on Java 17.
+
+Java 17 is available, so I can run the real test. I'm setting up a Java 17 install and the game cache, then checking which Java version the jars were built for.
+
+The client is built for Java 19 and the server mostly for Java 24, so neither runs on Java 17 unchanged. Before rewriting the version number, I'm scanning for features that would break on 17.
+
+Both jars are now Java 17 and the three swaps went through. Now the real test: start the single-player game on Java 17 with 1148 MB of memory.
+
+That check was too noisy: it counted third-party library names and crashed on one. I'm narrowing it to only the game's own newer code and the real Java libraries.
+
+The check shows only 4 gaps out of 1,781 library calls. Two are already handled (the virtual-thread swap), leaving `MatchException` and one `exceptionNow()` call. Let me see where those are used.
+
+Good news from the test: the single-player game (the world with its bots plus the client) runs on plain Java 17 with the same 1148 MB you use for 2009Scape. I ran it here for about 5 minutes with no out-of-memory errors. Live memory settled around 650 MB, and the peak was about 1 GB.
+
+The desktop release is built for Java 24, so I made a small converter that lowers it to Java 17 and swaps in 4 stand-ins for newer Java calls. I checked about 1,800 Java library calls in the game's own code against Java 17, and only those few were missing.
+
+Next I'm adding a single-player button to your launcher repo that unpacks the game on first launch and runs it, then building the APK. The APK will be around 1.2 GB. The memory will use your launcher's existing RAM setting.
+
+### Prompt
+
+I actually got 2012scape running with the pojav launcher already. I would just like to incorporate the single player aspects and the bots of the Single-RS-2012-v0.16.0-android.apk And get it all wrapped in an apk
+
+Here's what we've already done with the 2012scape pojav launcher project
+
+[https://github.com/Sammy-Salt/2012scape-mobile](https://github.com/Sammy-Salt/2012scape-mobile)
+
+### Response
+
+Still working: the single-player unpacker is written. Now wiring it into your launcher (new button, launch arguments), then the build workflow.
+
+The first CI build failed at the asset-prep step (the runner's Java 8 compiler rejected a flag). I'm fixing it and rerunning.
+
+The APK built and the signature check passed. It's published, but I haven't run it on a phone, so I don't know yet whether Single Player starts there.
+
+**Download:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-47/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-47/2012scape-singleplayer.apk) (about 1.09 GB)
+
+**What changed in your launcher** (on a new `single-player` branch; your `master` is untouched):
+
+-   There's a new **Single Player (offline + bots)** button on the launcher screen.
+-   The first time you tap it, the game unpacks itself. This takes a few minutes, and progress shows in the log view.
+-   It then runs the Single RS 2012 world server, the bots and the client together in one process on your bundled Java 17. It uses your launcher's existing RAM setting. Your logs showed 1148 MB, and on my PC test the game ran for about 5 minutes with a peak of about 1 GB.
+-   Saves go in their own folder, so app updates won't wipe them.
+-   The original HD and SD buttons work as before.
+
+**Before you install:**
+
+-   It needs about 4 GB free, because the game cache is stored twice (once inside the APK, once unpacked).
+-   The APK is signed with the debug key, the same as your other builds. It will only update over a build signed the same way. Otherwise, uninstall first.
+
+**Not tested yet:**
+
+-   The game's window needs to show up through your launcher's AWT layer. The graphics are forced to the software renderer, so it should work, but I haven't confirmed it.
+-   On slower phones the server may take a while to load before the login screen appears.
+
+If something goes wrong, send a screenshot of the log view (the text that scrolls during launch) and I'll go from there.
+
+The hook's warning is stale. The `single-player` branch is already on GitHub at the same commit as my local one (`0ff7bd9`), and `git push` reports everything up to date. The local clone just doesn't have a tracking ref for it. Nothing is left to push.
+
+### Prompt
+
+It seems to be getting hung up. Here's the log output
+
+### Response
+
+Good news from the log: the server and client both started. The JPEG error and the "jsound" warning also appear in my PC test run, which worked, so they're harmless. I'm now checking whether the client window is bigger than your launcher's display area. That would explain a stuck-looking screen.
+
+The log shows the game's server and client both starting normally, and I've pushed a likely fix, but I haven't confirmed it on a phone.
+
+**What the log shows:** The server loaded in about 27 seconds. The client then reached the login stage. The JPEG error, the missing "jsound" audio library, and the "Max name" warnings all appear in my PC test run as well, so they are harmless.
+
+**The likely cause:** Your launcher gives Java a fixed 765×503 virtual screen, sized for the 2009 client. The 2012 client's window is 774×588 plus a title bar, so it was being cut off. The login screen may have been off-screen or clipped, which would look like a hang. I haven't confirmed this on a phone.
+
+**The fix:** Single Player now uses an 800×640 virtual screen, and touch coordinates are mapped to it. The HD and SD modes still use 765×503.
+
+**New build:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-49/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-49/2012scape-singleplayer.apk)
+
+It installs over the previous one, and the game files are already unpacked, so there's no repeat wait. If the screen still looks stuck, send a screenshot of what's showing (not just the log). That will tell me whether the picture is wrong or the game isn't responding.
+
+The hook's warning is stale again. The `single-player` branch is on GitHub at the same commit as my local copy (`c3dbaae`), including the screen-size fix, so there's nothing to push.
+
+### Prompt
+
+Well the screen size is fixed which is awesome but I have it 10 minutes and it keeps repeating the same error
+
+### Response
+
+Most likely nothing is wrong, so I don't think you have a stuck game. The repeating lines in the log are normal.
+
+I ran the same game on a PC with the same Java 17 build and the same JPEG, "jsound" and "Login stage" lines. It reached a screen that says "This is your first time playing" with two options: **Auto Setup** and **Leave Alone**. The game waits there for a tap and prints nothing while it waits. The "Max.updateName" warnings are the server's housekeeping, repeating every 3 minutes. They don't affect play.
+
+**What to do on your phone:**
+
+1.  Tap **Leave Alone**, the plain text under the Auto Setup button. Auto Setup would pick graphics settings, which isn't useful with this renderer.
+2.  The login screen should come up. Type `admin` for the username and `admin` for the password. If you can't open the keyboard, use the keyboard button in the launcher's on-screen controls.
+
+On the PC, tapping Leave Alone went straight to the login screen. I didn't log in, so I haven't seen the game world load.
+
+If the screen on your phone is black, or taps don't do anything, send a screenshot. In that case I'd look at the touch controls rather than the game. The launcher's mouse-mode button (the touchpad toggle) switches between tap-to-click and a movable cursor.
+
+### Prompt
+
+Ok now it crashes to an error on HD and just crashes with SD back to my home screen. I tried to save the log file but it says it doesn't exist(see second screenshot at the bottom)
+
+### Response
+
+I don't think the crash in HD and SD comes from the Single Player changes. Those two modes start your own `rt4.jar`, and I can't tell whether that file is still on your phone.
+
+-   **Where it lives:** `rt4.jar` isn't in the repo or the APK. The launcher looks for it in the app's private data folder. I don't know how it got there on your phone, because nothing in the project installs it.
+-   **Why it may be gone:** if you uninstalled the app before installing my build, Android deleted that folder along with `rt4.jar`. HD would then exit with code 1, and SD would die at startup. I'm inferring this, since I haven't seen those logs.
+-   **Single Player isn't affected:** it ships its own game files inside the APK and doesn't use `rt4.jar`.
+
+**Two questions:**
+
+1.  Did you uninstall the app before installing the new APK, or install straight over the old one?
+2.  How did `rt4.jar` get onto your phone originally (adb, a root file manager, or something else)? If it's gone, I can add a one-time import button to the launcher, or bundle the client into the APK the way I did for Single Player.
+
+The "file not found" error when you tapped Share Log is a separate launcher bug. Your log is at `Android/data/org.darkanmobile.app.debug/files/latestlog.txt`, so you can open it with Solid Explorer and send it to me directly.
+
+Nothing needs pushing. The hook's warning is stale for the third time. `single-player` is on GitHub at commit `c3dbaae`, which matches my local copy, and there are no uncommitted changes.
+
+I'm still waiting on your answers about `rt4.jar`: whether you uninstalled before installing, and how the file got onto your phone.
+
+### Prompt
+
+I originally installed over the old apk. That's for all the errors I sent you. But I did also try a fresh install just before I sent the last message, still didn't work. I don't remember how I got the rt4.jar file I do remember it was annoying though and I had chat GPT to help
+
+### Response
+
+Found the real problem, and it's mine. I built Single Player on your repo's `master` branch, which is the old 2009 launcher that needs `rt4.jar`. Your working 2012scape app is on `dev/darkan-launch` (it has the "Play Online / Play Offline (coming soon)" menu, the touch controls and the saved login). I'm moving Single Player onto that branch and hooking it up to your Play Offline button. The rt4.jar notes were a red herring: that jar is for the 2009 client, which this branch doesn't use.
+
+I found the cause, and it was my mistake. I had built Single Player on your repo's `master` branch, which is the old 2009 launcher. Your working 2012scape app is on the `dev/darkan-launch` branch. That's why HD and SD crashed: they were looking for a 2009 client file that this setup doesn't use.
+
+I've rebuilt on `dev/darkan-launch`, on a new branch called `darkan-singleplayer`. The APK built and the signature check passed, but I haven't run it on a phone.
+
+**Download:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-51/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-51/2012scape-singleplayer.apk)
+
+-   **Play Online:** untouched. It still goes to the Darkan lobby with your saved login and touch controls.
+-   **Play Offline:** this was the "coming soon" button. It now starts the offline world with bots. The first launch unpacks about 1 GB, and later launches skip that.
+-   **After it loads:** the game shows "first time playing" with Auto Setup and Leave Alone. Tap **Leave Alone**, then log in with `admin` / `admin`.
+-   **Installing:** install it over your current app. It's signed the same way, so your settings and saved login stay.
+-   **Screen size:** Play Offline uses its own fixed screen, 800×640, because the offline game's window is taller than your phone-shaped screen. Play Online keeps your existing sizing.
+
+Your `master` and `dev/darkan-launch` branches are unchanged. Nothing has been merged.
+
+If Play Offline fails, tap the DEV: Export logs button on the main menu and send me the file.
+
+Nothing to push. The hook's warning is stale again. `darkan-singleplayer` is already on GitHub at commit `bdd3e63`, the same as my local branch. The "6318 commits" figure is just the branch's whole history counted against a remote ref my local copy doesn't track.
+
+### Prompt
+
+Ok nice it loaded up the the graphics setup. There's no leave alone now only auto setup and I can't seem to click it but I was able to click the X to choose it back to the play online/offline screen
+
+### Response
+
+Your log shows the game loaded, and your taps reached it (the X worked), but I don't know why Auto Setup ignored your taps or why Leave Alone was missing. So I've sidestepped the prompt instead of fixing it. I haven't tested this build on a phone.
+
+**New build:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-53/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-53/2012scape-singleplayer.apk)
+
+The offline game now ships with the setting already answered. That's the one my PC test wrote when I tapped Leave Alone. It should skip the graphics prompt and go straight to the login screen.
+
+The setting is copied into the game files whenever the APK's game files are unpacked, which happens on first launch and after app updates. If you install it over your current build, it should be picked up.
+
+**On your phone:**
+
+1.  Install the new APK over the old one. The first Play Offline launch unpacks the game files again, which takes a few minutes.
+2.  At the login screen, tap the Login box and open the keyboard with the launcher's keyboard button. Use `admin` / `admin`.
+
+If it still shows a graphics prompt, or you get past login and something breaks, send a screenshot of what's on screen along with the log export. A screenshot of the prompt would also tell me why Leave Alone was missing.
+
+There's nothing to push. The hook is wrong again: `darkan-singleplayer` is already on GitHub at commit `6b90f70`, which matches my local branch and includes the graphics-prompt fix.
+
+### Prompt
+
+Well leave alone is back for some reason with the auto setup. But I still can't click either
+
+### Response
+
+I haven't found the real cause, so this build is a likely fix plus extra logging, not a confirmed one.
+
+**What your log shows:** your taps are reaching the game, and they land where Auto Setup and Leave Alone are drawn. The game just isn't registering them as clicks. My best guess is that the game redraws slowly while the server and the software-rendered client share the phone's CPU. It may only check the mouse button once per frame, so a short press gets missed. Your launcher holds a click for about 0.13 seconds, which suits the Darkan client's faster frames.
+
+**New build:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-55/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-55/2012scape-singleplayer.apk)
+
+-   **Offline mode only:** each tap now holds the button for about 0.45 seconds. Play Online keeps its current timing.
+-   **New log lines:** the log now records where each tap lands in the game's own coordinates. If this doesn't fix it, those lines will show whether the taps are off-target or the game is ignoring them.
+
+**To test:**
+
+1.  Install it over the current one.
+2.  Press Play Offline and wait for the prompt.
+3.  Tap **Leave Alone** once and wait about 3 seconds. Don't tap repeatedly, because stacked long holds can confuse the game.
+4.  Open DEV: Export logs and send me the file.
+
+If a tap still does nothing, send a screenshot of the prompt along with the log.
+
+Nothing needs pushing. The hook's warning is stale again. `darkan-singleplayer` is on GitHub at commit `50cf2de`, which matches my local branch and includes the longer-click change.
+
+### Response
+
+Found the actual bug. Your taps do reach the game, but the offline client crashes the click handler with "button doesn't exist 0". The launcher's input layer sends clicks without a proper button number. The Darkan online client never hits this because it doesn't use the Swing parts that check it. I'm tracing where the button number gets lost so I can fix it.
+
+Your log and screenshot show why taps don't work. The new build below should fix it, but I haven't tested it on a phone.
+
+**What was wrong:** the phone's input layer sends every click to the game with no button number. The offline game's window uses Swing, which throws "button doesn't exist 0" and drops the click. The Darkan online client never trips this, which is why only offline mode was affected. My longer click-hold change wasn't the cause.
+
+**The fix:** offline mode now starts through a small launcher class that fills in the missing button from the click's modifiers before the game sees it. I confirmed the class compiles and doesn't break a normal Swing window on a PC. I couldn't reproduce the original error on a PC, so whether it fixes your phone is untested.
+
+**New build:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-57/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-57/2012scape-singleplayer.apk)
+
+**To test:**
+
+1.  Install it over the current one.
+2.  Press Play Offline and tap **Leave Alone** once, then wait about 3 seconds.
+3.  Open DEV: Export logs and send me the file.
+
+In the new log, look for a line like `[SPMain] mouse button fix installed`, followed by `filled in mouse button 1...` after a tap. If you see "button doesn't exist 0" again, tell me and I'll try patching it at the Cacio input layer instead.
+
+Nothing needs pushing. The hook is wrong again: `darkan-singleplayer` is on GitHub at commit `c5f98e9`, which matches my local branch and includes the mouse-button fix.
+
+### Prompt
+
+Yea it's still not working
+
+### Response
+
+The mouse-button fix is working, but taps still aren't getting through. I don't know why yet, so this build adds more logging.
+
+**What your log shows:** the "button doesn't exist 0" error is gone, and the fix is filling in the missing button on clicks (`filled in mouse button 1`).
+
+**Why it may still miss:** on your screen the game window sits about 63 px from the left edge of the virtual screen. "Leave Alone" is a small text link with a narrow clickable area, so the taps in your log may be landing slightly off it. I can't tell from the log alone, which is why I'm adding logging.
+
+**New build:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-61/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-61/2012scape-singleplayer.apk)
+
+Please skip release 59 if you still have it. It was broken, and the delete step failed, so it's still listed on GitHub. The delete step is blocked in my setup, so you can ignore or delete it from the Releases page.
+
+**This build logs:**
+
+-   Every click the game receives, with its position and button.
+-   The game window's position and size, a minute or so after launch.
+
+**To test:**
+
+1.  Install over the current one and press Play Offline.
+2.  When the prompt appears, tap the middle of the words **Leave Alone** once. Then take a screenshot of what's on screen.
+3.  Export the log and send me both.
+
+The log lines will show where your tap landed against where the button sits.
+
+Nothing needs pushing. The hook's warning is stale again. `darkan-singleplayer` is on GitHub at commit `f1312b7`, which matches my local branch, so release 61 was built from the pushed code.
+
+### Prompt
+
+Yea, it's not working
+
+### Prompt
+
+Yea, it's not working
+
+### Prompt
+
+Yea, it's not working
+
+### Response
+
+Your log shows the clicks reaching the game correctly, so I don't yet know why the prompt ignores them.
+
+-   **Where the clicks land:** the game gets the press, release and click events with button 1 at about (383, 348) inside its window. That is where "Leave Alone" is. The game's own on-screen cursor also sits on "Leave Alone" in your screenshot. The window is 784×620 at the top-left of the virtual screen.
+-   **How the game takes clicks:** it queues the click and its game thread picks it up on the next frame. So the click is arriving, but the game isn't acting on it. Either its loop is stalled or running very slowly, or something else is blocking the prompt.
+
+**New build, which adds one diagnostic:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-63/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-63/2012scape-singleplayer.apk)
+
+About 45 seconds after launch, and every 20 seconds after that, the log prints what the game's own threads are doing. That should show whether the game is busy, stuck, or waiting.
+
+**To test:**
+
+1.  Install over the current one and press Play Offline.
+2.  Wait about 2 minutes without tapping anything, then tap **Leave Alone** once.
+3.  Export the log and send it.
+
+If the log shows the game stuck in one place, I'll fix that. If it shows the game running normally, I'll look at how it reads the mouse next.
+
+Nothing needs pushing. The hook's warning is stale again. `darkan-singleplayer` is on GitHub at commit `d6d8e48`, which matches my local branch and is what release 63 was built from.
+
+### Response
+
+Reading the log: the game is running (render and update threads are active), and my event filter sees the tap arrive as press, release and click with button=1 on the game canvas. So the input is reaching the game, and I need to find why the game ignores it. I'll test whether the prompt responds to a click in the PC repro, to tell a phone-specific problem from a game-side one.
+
+Got your log, thanks. The game is running and your tap does reach it as a proper left click on the canvas, so the game is ignoring a click it receives. I'm reproducing the prompt on my side with a scripted click to see why, then I'll ship a fix.
+
+### Prompt
+
+Ok I tried working on the project with ChatGPT here's our chat and what we've looked at and tried. Examine the repo, the main and darkan-singleplayer branch and see what's going on. We're still having the same problem even after trying to replace the newest build control system with the alpha apk's system. But nothing has worked so far.
+
+### Response
+
+Build 76 is ready, but I haven't been able to test it on a phone. I found a likely cause and built a fix for it.
+
+**What was wrong:** Your phone sends the tap to the outer window panel (`com.rs.Loader`). The game only listens for clicks on the canvas inside that panel. On a PC the same click lands on the inner canvas (`Canvas_Sub1`) and works. In my PC test it hit "Auto Setup" and reached the login screen. So the game was receiving your taps and ignoring them, because they went to the wrong component. That also explains why the Alpha controls and the coordinate checks in the ChatGPT chat changed nothing: the coordinates were right, the target was wrong.
+
+**What I changed:** The `SPMain` wrapper now forwards each mouse event to the canvas under the pointer. I kept ChatGPT's commits on `darkan-singleplayer` and added mine on top (commit `73ae20b90`). `master` and `dev/darkan-launch` are untouched. In the PC run the forwarding fired for mouse-move events, and clicks still worked. I couldn't reproduce the phone's exact wrong-target case on the PC, so only your phone can confirm this.
+
+**To test:**
+
+1.  Install [build 76](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-76/2012scape-singleplayer.apk) over the current one.
+2.  Tap Play Offline and wait for the prompt.
+3.  Tap Auto Setup, or Leave Alone if it shows. The login screen should appear. Log in with admin / admin.
+
+If it still doesn't respond, export the log again. Look for `[SPMain] retarget` lines, which would show whether the forwarding is firing.
+
+Nothing needs pushing. The hook's warning is wrong. `darkan-singleplayer` already exists on GitHub at commit `73ae20b90`, which matches my local branch and is what build 76 was built from.
+
+### Prompt
+
+You keep saying the hook's warning is stale or is wrong. What does that mean and can you fix it
+
+### Response
+
+It means the hook is checking something different from what I verified. I confirmed with GitHub directly that the branch is there and matches my commit. The hook seems to look at my local copy's record of the remote, and that record never got created for this branch. I pushed with `HEAD:darkan-singleplayer` and fetched into a temporary reference, so my copy never learned the remote branch exists. Your code was never at risk. I can fix the record now.
+
+I've fixed it. My local copy of the repo was only set up to track `master`, so it never recorded that `darkan-singleplayer` exists on GitHub. I added that branch to what it tracks, so it now shows `darkan-singleplayer...origin/darkan-singleplayer` with 0 unpushed commits. The hook should stop complaining. Nothing changed on GitHub, and build 76 is unaffected.
+
+### Prompt
+
+WOOO! WE GOT IT! Lol nice 👍 Great work. Now we can start refining/optimizing and all that jazz
+
+The screenshot I sent shows that the game is in a windowed mode for some reason it would be cool if we could get it out of windowed mode. I would also like to replace the play sd versions controls with the play HD versions controls and maybe create better buttons and layout after the HD controls replace the SD controls.
+
+### Response
+
+Great news. I'll note the milestone first, then look at how the SD and HD play paths differ in the repo.
+
+Xvfb isn't running anymore (the environment restarted), so I'm restarting it and rerunning.
+
+### Prompt
+
+WOOO! WE GOT IT! Lol nice 👍 Great work. Now we can start refining/optimizing and all that jazz
+
+The screenshot I sent shows that the game is in a windowed mode for some reason it would be cool if we could get it out of windowed mode. I would also like to replace the play sd versions controls with the play HD versions controls and maybe create better buttons and layout after the HD controls replace the SD controls.
+
+### Response
+
+Fullscreen works in my PC test: the game window now fills the whole screen when the title bar is pushed off-screen. I'm building that as an APK now, and I'll come back to the controls after you've checked it.
+
+Build 78 is ready, with fullscreen only. I haven't touched the controls yet because I need some detail from you.
+
+**Fullscreen:** The game now fills the whole screen with no title bar or border. The window used to sit in a small frame with a title bar. In my PC test, the frame at screen size filled the screen and the game scaled to fit. The game area also now matches your phone's shape (about 1200×540) instead of the old squarish 800×640. I can't see the title-bar part on a PC, so the phone is where it gets confirmed. Another side effect is that the game now draws more pixels, so check whether it feels slower.
+
+**To test:** Install [build 78](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-78/2012scape-singleplayer.apk) over the current one and tap Play Offline. If a strip of title bar or border is still visible, export the log. It will have a `[SPMain] filling screen` line to look at.
+
+**Controls:** I need to know what you mean by the HD controls. In the original 2009 launcher code on `master`, "Play HD" opened the main Pojav screen with its full on-screen control system, and "Play SD" opened the simpler screen the offline game uses now (four small buttons: keyboard, right-click, mouse mode, camera). I couldn't find any SD/HD split in the 2012 launcher. Which of these is closest to what you want?
+
+-   **The HD layout from the build you used before:** the same buttons and gestures as the HD screen of the 2009 app.
+-   **A fresh layout I design:** for example a larger on-screen menu with keyboard, right-click, camera, a mouse/touch toggle and an exit button, placed in the screen corners.
+-   **Something you saw elsewhere:** a screenshot would settle it.
+
+If you don't have a preference, I'll go with the fresh layout and show you a screenshot of it before building.
+
+### Prompt
+
+You generally get the idea. The controls are what was/is in 2009scape. The first screenshot is what's being used in 2012scape but I want the functionality of the buttons in second screenshot just with better looking buttons and a better layout.
+
+I'm pretty sure the play SD/play HD controls are that you could examine in my repo
+
+[https://github.com/Sammy-Salt/2009scape-Mobile-APK](https://github.com/Sammy-Salt/2009scape-Mobile-APK)
+
+If not I definitely know you could examine the controls functionality in the original and what I'm talking about in the original I forked it from
+
+[https://github.com/2009scape/2009Scape-mobile/releases](https://github.com/2009scape/2009Scape-mobile/releases)
+
+### Response
+
+Understood. The second screenshot shows the control bar from the HD screen: KEYBOARD, MOUSE, SHIFT, TAB, PRI and SEC, with PRI and SEC acting as left and right click. I'll look at how those buttons are defined in your 2009 repo.
+
+I'm rebuilding the on-screen buttons for the offline game: KEYBOARD, MOUSE, SHIFT and TAB across the top, big LEFT CLICK / RIGHT CLICK buttons for your thumb on the right edge, and a HIDE button to get them out of the way. The old right-click and camera buttons worked through F-key tricks that only the 2009 client understands, so I'm making them send real right clicks. I'll show you the result before building if I can render it.
+
+The new controls are written and I'm building them now. I can't preview an Android layout here, so I'm building straight to an APK for you to see on the phone.
+
+Build 80 is ready with the new controls, and it compiled fine, but I haven't seen it on a phone. It also includes the fullscreen change from build 78.
+
+[Download build 80](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-80/2012scape-singleplayer.apk) and install it over the current one.
+
+**What the screen has now:**
+
+-   **Top bar:** KEYBOARD, MOUSE, SHIFT and TAB, as dark translucent buttons with a gold border that matches the game. MOUSE and SHIFT light up gold while they're on.
+-   **Thumb buttons, bottom right:** large round RIGHT CLICK and LEFT CLICK. LEFT CLICK can be held to drag.
+-   **HIDE / SHOW**, top left: clears all the controls off the screen.
+
+**How the buttons behave:**
+
+-   **RIGHT CLICK:** In MOUSE (pointer) mode it right-clicks at the pointer. In normal touch mode it arms your next tap as a right click.
+-   **Long-press the game:** this now sends a real right-click at your finger. Before, it used an F-key trick that only the 2009 client understood, so right-click probably never worked in the 2012 game.
+-   **Camera:** dragging on the game still rotates it with the arrow keys. I dropped the old camera button because it also used that 2009 trick and does nothing here.
+
+**Please check:**
+
+1.  Right-click opens the game's right-click menu, using either RIGHT CLICK or a long-press. If it doesn't, export the log. It records whether a button-3 click arrived.
+2.  SHIFT is the one I'm least sure about. Does shift-click work (for example dropping an item)?
+3.  Is the layout comfortable for your thumbs, and which buttons would you move or resize?
+
+My plan from here is to tune the layout from your feedback, then look at performance now that the game fills the screen.
+
+### Prompt
+
+Seems pretty good. I would like to move those top buttons off to the left side stacked vertically. It would be great to move the left and right click buttons higher up for comfortably. The shift button is specifically for shift dropping items and it's currently not working correctly. The camera isn't rotating or moving at all, it's stuck. And right click isn't working proper either. It seems to act as a left click moving the character but the choose option menu doesn't show up like it's supposed to, although if you go into the games options and set the mouse from 2 button mouse to 1 button mouse then the menu pops up, see attached screen shot. And the keyboard isn't working right, it won't delete stuff after typing it. I didn't fully test the whole keyboard but there are some issues.
+
+### Response
+
+Your feedback points to input details, so I'm checking exactly what the game's key and mouse handlers expect. I'll start with right-click, the camera, Shift and the keyboard in the client code, then adjust the layout.
+
+Build 82 is ready: [download it](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-82/2012scape-singleplayer.apk) and install it over the current one. It builds fine, but I couldn't test it on a phone. For right-click, the camera and the keyboard I found specific causes in the code. Shift is the one I'm unsure about.
+
+**Layout**
+
+-   **Left column:** HIDE, KEYBOARD, MOUSE, SHIFT, TAB and a new CAMERA button, stacked in the black bar beside the game.
+-   **Click buttons:** RIGHT CLICK and LEFT CLICK are on the right edge at mid-height, also in the black bar, so they no longer cover the game's side panel.
+
+**Right click**
+
+-   **Cause:** The phone's Java layer converts the mouse-button code in a way that only works for left click. Right clicks reached the game as plain left clicks, which is why it walked instead of opening the menu and why switching the game to one-button mouse made the menu appear.
+-   **Fix:** I now send right clicks in the form the game recognizes. Both RIGHT CLICK and long-press use it.
+
+**Camera**
+
+-   **Cause:** The old drag tapped an arrow key for a split second, which the game's per-frame key check misses. It also had no effect at all in MOUSE mode.
+-   **Fix:** Dragging one finger on the game now rotates the camera, the same as holding the middle mouse button. In MOUSE mode, hold the new CAMERA button while dragging.
+
+**Keyboard**
+
+-   **Cause:** Two bugs ate backspaces. Android's backspace key event was dropped, and the text box also swallowed the one delete that returned it to its starting length.
+-   **Fix:** Backspace, Enter and the arrow keys now go through properly.
+
+**Shift**
+
+-   I couldn't find a fault in how Shift is sent. I changed it to re-press Shift right before each click so the game sees it held, but that is a guess. This build also logs key events, so if shift-drop still fails, export the log and I'll see what the game receives. Does shift-drop need to be turned on in the game's settings? If so, check that first.
+
+Please test right click and the camera first, and tell me if any button is still awkward to reach.
+
+### Prompt
+
+Everything is working great the shift key still isn't working but that's not a huge issue. I would imagine it's like a macro/keybind type thing where once its turned on it you can click items in your inventory and it automatically just runs right click then drop but only in the inventory. But other than that I would just say its time to optimize as much as we can and gut the app of anything that isn't necessary for the game/app. I'd also like to reimplement the option for online play like it was in the alpha build version
+
+### Response
+
+I'll start by looking at what the launcher currently offers for online play and what the alpha build did, then plan the slimming-down.
+
+Before I make removals I'm saving progress, then I'll start the changes. The first batch is the safe cleanup and routing online play through the same input fixes.
+
+Working on two things: (1) making Play Online use the same input fixes as offline (clicks, fullscreen, right click) while keeping its saved-login feature, and (2) the first slimming pass: secret~+removed libraries, removing the Java 8 runtime, the test button and test files. I'll give you one build to try with both.
+
+Build 84 is ready: [download it](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-84/2012scape-singleplayer.apk) and install it over the current one. It builds fine, but I haven't run it on a phone. This is the first slimming pass plus the online-play work.
+
+**Slimming:**
+
+-   The APK is down from 1.09 GB to 1.01 GB. Almost all of the rest is the offline game's data, which can't shrink.
+-   It now ships only 64-bit ARM libraries.
+-   It no longer ships the old Java 8 runtime. The first launch also deletes the Java 8 copy earlier builds installed on your phone, which frees space there too.
+-   The "Java 17 test" button and its test files are gone. "Export logs" stays but loses its DEV label.
+
+**Online play:**
+
+-   The launcher already had a Play Online button. It starts the live Darkan client with your saved login. It ran without any of the input fixes offline got, so clicks, right click and fullscreen likely failed there. It now goes through the same fixes.
+-   I'm not sure what you meant by "like the alpha". The alpha tag had Play HD / Play SD buttons, not an online option, and I couldn't find anything else in it that online play lacks. Please try Play Online in this build and tell me what's missing. For example, if you want a server list or a different login screen, say so.
+
+**Shift:** Your macro idea (right-click, then pick Drop) needs the game's menu to appear and then click the right line, which is fiddly. The game probably has a built-in shift-click drop option. I haven't confirmed that, and if it's there it would be a better fix.
+
+The next slimming step would remove the old HD code path and other Minecraft-launcher leftovers. That's a bigger cut, so I'd like to know the offline and online modes work in this build first. I could also add a setting to lower the render resolution for speed.
+
+### Prompt
+
+Awesome it seems to work. Lol it's hard to tell because I don't think anyone is online or I can't find anyone. But there's stuff listed on the Grand exchange. But yea you can continue the slim down.
+
+I would love to hear any ideas you have on settings and optimizations to make it run as smooth as possible for low end devices without losing the option to keep high end options
+
+### Response
+
+I'll measure what is actually inside the APK now, so the next cuts target real weight instead of guesses.
+
+### Prompt
+
+Awesome it seems to work. Lol it's hard to tell because I don't think anyone is online or I can't find anyone. But there's stuff listed on the Grand exchange. But yea you can continue the slim down.
+
+I would love to hear any ideas you have on settings and optimizations to make it run as smooth as possible for low end devices without losing the option to keep high end options
+
+### Response
+
+I measured what's in build 84 and found that the slim-down is mostly finished. Here are the numbers and my settings ideas; I haven't changed any code this round.
+
+**What the APK contains now (1.01 GB)**
+
+| Part | Size |
+| --- | --- |
+| Game cache (the world's graphics, maps and models) | 832 MB |
+| Game server jar | 115 MB |
+| Java 17 runtime | 38 MB |
+| Native libraries | 10 MB |
+| App code and everything else | about 15 MB |
+
+I can't shrink the cache safely. The remaining cleanup of old Minecraft-launcher leftovers would save about 5 to 8 MB, which isn't worth the risk of breaking the build.
+
+The one sizeable cut I tested is stripping the Kotlin compiler out of the server jar. The server still starts and the client reaches its first screen, so it saves about 55 MB. But the server includes a script-plugin loader, and the data has two script plugins, one of them a generic man dialogue. I can't tell whether stripping would silently break those, so I left it alone. It also gets removed from startup, which could help launch time. I can ship it as a separate test build if you want to try it.
+
+**Settings ideas for low-end and high-end phones**
+
+1.  **Quality presets** (Low / Balanced / High / Custom), picked automatically from your phone's RAM and CPU cores, with Custom keeping every option.
+2.  **Render resolution.** The game draws on the CPU, so this is the biggest speed lever. It's currently about 1200×540 and the cost scales with pixel count. I'd offer Low (about 800×360 stretched to the screen), Medium, High (today's) and Native.
+3.  **Frame-rate cap** (20 / 30 / 50 / unlimited). Capping saves battery and heat, and a steady 30 often feels smoother than 50 with stutters.
+4.  **Game memory** matched to the phone. You already have a RAM setting, so presets could set it, and a low-RAM phone gets a smaller game world and fewer bots.
+5.  **Bot count and world size** for offline play. Bots are extra work for the same CPU, so a "no bots" option would help weak phones a lot.
+6.  **In-game graphics defaults** (shadows, water, ground blending, view distance). A Low preset could set these on first launch so low-end players don't dig through the options.
+7.  **Faster startup.** Offline launch takes minutes on your phone. Caching the Java classes after the first launch is the standard fix, but it depends on this Java build supporting it, so it needs a test. Skipping the Kotlin compiler could help here too.
+8.  **Controls options:** button size, opacity and which side the click buttons sit on.
+
+**Something I noticed:** The log says a sound library failed to load, so there is probably no game audio at all right now. That might matter more to players than any setting above.
+
+Should I start with presets plus render resolution plus frame-rate cap (items 1 to 3)? That is the part most likely to help low-end phones. I'd also fix the audio if you want it.
+
+### Prompt
+
+First I'd like you to fix the audio then search the settings on the play online/offline screen and make sure we're not repeating any settings new settings. Any new settings I don't want to be applied automatically. I want settings to have to be adjusted manually. But the new settings you suggest sound great and you can implement those too in the proper settings section.
+
+### Response
+
+I'll start with the audio. First I need to know which sound API the client uses and what the phone's Java runtime has available.
+
+Now a PC test that behaves like the game's sound code: it asks Java for a line, writes audio at the pace `available()` allows, and receives it the way the Android side will.
+
+Fixing the audio line matching, then re-running the PC test.
+
+Audio is fixed on the PC test, but I haven't heard it on a phone yet. A new build is running now, and it will show up as `singleplayer-85` when it finishes.
+
+**What was wrong:** the Android Java runtime has no sound library, so the game found no audio device and played nothing. I added a small sound layer to the app. It sends the game's sound to Android's audio player. It's used in both Play Offline and Play Online.
+
+**What I tested:** a PC test confirmed the game now finds the sound layer and that the sound data arrives at the right speed. Reopening the sound line also worked. Nothing could compile the Android side here, so the build is the first check of that part.
+
+**What to listen for:** music and effects, with no stutter. If it stutters, I'll adjust the buffer size.
+
+**Still to do:** I'll audit the Play Online/Offline screen and the settings dialog so nothing gets duplicated. Then I'll add the new settings: render resolution, FPS cap, bot count, controls options, and presets you pick yourself. Nothing will apply on its own, and each setting will change only when you change it.
+
+### Prompt
+
+Go ahead with it
+
+### Response
+
+Settings is an Android preference screen. Let me see what's in it.
+
+### Prompt
+
+Go ahead with it
+
+### Response
+
+Checking how offline bots are configured, so the bot-count setting has something real to control.
+
+Both the audio fix and the new settings are in release `singleplayer-89`, which compiled on CI. I haven't run it on a phone, so please test it. If your first install of 89 doesn't take, try `singleplayer-88`, which has the same code.
+
+**Audio:** the game's sound now goes to Android's audio player in both Play Offline and Play Online. On the PC test the audio data arrived at the right speed. I haven't heard it on a device. If music or effects stutter, tell me and I'll adjust the buffer.
+
+**Settings audit:** the Settings screen was mostly leftovers from the Minecraft launcher: renderer, gyro, shaders, capes, library checks and the like. None of them do anything for this game. I replaced the main list with a short one. The old code is still in the app, just no longer shown. One setting I kept is game memory, which already existed, so I reused it instead of adding a second one. Extra Java arguments is also still there, under Advanced.
+
+**New settings:** none of them change by themselves, and every default matches how the app behaved before. A preset only fills in the settings below it when you pick one, and changing any of those by hand switches it back to Custom.
+
+-   **Quality preset:** Custom, Low, Balanced or High.
+-   **Render resolution:** 960, 1080 or 1200 wide (1200 is today's), or Native, which matches your screen up to 1920. Phones with a tall screen, and the offline minimum height, can still end up slightly stretched.
+-   **Frame rate limit:** 20, 30, 45 or 60. This limits how often the screen is redrawn, not how fast the game runs.
+-   **Game memory:** Play Online now uses your chosen amount, but only if you've moved the slider. Until then it stays at 1024 MB.
+-   **Bots (offline):** Normal, Half, A quarter, or No bots.
+-   **On-screen buttons:** size, opacity, and which edge the left and right click buttons sit on.
+
+**Not done:** I skipped the in-game graphics defaults preset because I don't know which client options it could safely set. The shift key is still unresolved, and I left startup speed and the Kotlin-compiler strip alone because they carry risk. Any new setting applies the next time you start the game, so restart it after changing one.
+
+Please check:
+
+-   Does music and effect sound play?
+-   Do the settings change anything you can notice?
+-   Do the buttons end up in sensible places on the left edge?
+
+### Prompt
+
+I tested singleplayer-89 the music and sound play. It seems the settings work, things seem smoother when at lower settings. And the buttons are fine expect now there's a pointless camera button that doesn't work that we can get rid of. I think we can just get rid of ollama and unnecessary stuff connected to it. I think I'd rather just make a big list of random things the bots can say at random instead of having that, its just to much RAM and overhead on android to ever get an LLM working with it. We can just examine what 2009scape does because their bots talk and we can just implement what they did with their bots into this project with even more phrases. I'd also like to change the app icon with the attached image. The old one is just too tacky and garish. Here you can examine the repo and figure out how they got their bots talking If bots in 2012 already have a phrase list then just working on getting rid of ollama and unnecessary stuff associated with it. It's never gonna be useful in this project. And can you send me the phrase list for download after you figure how the bots actually talk in game, and give me a short summary of how the phrase list is used
+
+### Response
+
+Most of this was already committed before the pause, but the two builds of it failed. Checking why.
+
+Release `singleplayer-97` builds cleanly. It has the Ollama removal, the new icon and the camera button gone. I haven't tested it on a phone. The work was committed before the pause, but its first two builds failed because the build server used an older Java to compile the bot-chat patch. I fixed that, and builds 96 and 97 passed.
+
+-   **Ollama:** the server's Ollama class is replaced at build time by a drop-in class with the same functions. It picks bot lines from phrase lists, so the rest of the server needed no changes. There is no network call, model or extra memory. The leftover Ollama settings block in the bot config is still there but does nothing.
+-   **Camera button:** removed from the on-screen buttons.
+-   **Icon:** replaced with your crossed-swords image.
+
+**How the phrase list is used:** I didn't re-read the 2009scape repo this session, since the lists were already written before the pause. There are 337 lines in 18 pools, all in the attached `2012scape-bot-phrases.txt`.
+
+-   **Bots talking on their own:** the pool depends on what the bot is doing. Fishing, mining, woodcutting, combat, wilderness, Grand Exchange, skilling and dungeoneering each have their own. A bot uses its activity's pool 70% of the time and general chatter otherwise.
+-   **Replies to players:** the player's message is checked for keywords, and the reply comes from the matching pool. The pools are greetings, "how are you", thanks, trade requests, help questions, other questions, laughter and goodbyes. Anything else gets a short generic line.
+-   **Pacing:** a bot never repeats its last line, and speaks after a short random delay of 2–5 game ticks.
+
+To add more phrases, edit the pools in `scripts/server-patch/.../SimulatedPlayerOllama.java`. Tell me and I'll add more, or move the lists into an editable text file so they can change without a rebuild.
+
+Please check whether bots talk in game, and how the new icon looks.
+
+### Prompt
+
+Send me a link to the latest build
+
+### Response
+
+Latest build (`singleplayer-97`):
+
+-   Release page: [https://github.com/Sammy-Salt/2012scape-mobile/releases/tag/singleplayer-97](https://github.com/Sammy-Salt/2012scape-mobile/releases/tag/singleplayer-97)
+-   Direct APK download: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-97/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-97/2012scape-singleplayer.apk)
+
+### Prompt
+
+Can you do a deep analysis/code review of the entire project and see if there's anything that could be refactored/rewritten for better performance and optimization
+
+### Prompt
+
+Can you do a deep analysis/code review of the entire project and see if there's anything that could be refactored/rewritten for better performance and optimization
+
+### Response
+
+The review is done but I hadn't written it up, so here it is. It's from reading the code and the build. I haven't profiled on a phone, so the gains are estimates, and I haven't changed anything.
+
+## Highest impact
+
+**1\. The screen copy runs every frame and copies the whole picture four times.**
+
+-   Per frame, the game's Java side allocates a fresh full-screen array and copies the screen into it (`CTCScreen.getCurrentScreenRGB`).
+-   The native bridge then copies it again, allocates another new array on the Android side, and copies into that (`awt_bridge.c`).
+-   `Bitmap.setPixels` makes a fourth copy, with a colour conversion, before drawing.
+-   At 1200x540 that is about 2.6 MB per copy. At 60 FPS that is roughly 600 MB/s of copying and about 300 MB/s of garbage, so Android's garbage collector runs constantly.
+-   Fix:
+    -   Allocate the arrays once and reuse them.
+    -   Write straight into the Android surface from native code, with no intermediate arrays.
+    -   Skip the frame when nothing changed, which covers menus and idle moments.
+-   This is probably the biggest smoothness win, especially on low-end phones. It touches native code, so I'd want a build to check it.
+
+**2\. The game's Java runtime has no performance flags at all.**
+
+-   The only flags are heap size and settings carried over from the Minecraft launcher. Java 17 will pick the G1 garbage collector on most phones, and G1 has the most overhead on small heaps.
+-   Candidates, each needing a quick phone test:
+    -   `-XX:+UseSerialGC` (or Parallel) for lower memory use and less background work.
+    -   `-XX:TieredStopAtLevel=1` for faster startup and less heat, at some cost to peak speed.
+    -   `-Xshare` and class caching. The bundled runtime ships without a class cache, so every launch loads every JDK class from scratch. I think this is a big part of the minutes-long startup.
+-   If these help, they could also become manual options in Settings, so nothing changes by itself.
+
+**3\. Debug flags are on in every launch.** `-Dorg.lwjgl.util.Debug`, `DebugFunctions` and `DebugLoader` are set for graphics code this game never uses. They are cheap to remove.
+
+## Medium impact
+
+**4\. About 34 MB of unused native libraries per install.** The game draws in software and plays sound through the new audio path, so these are likely unused. The libraries are OpenAL (16 MB), OSMesa (13 MB), virgl (4 MB) plus gl4es and ANGLE (about 1.5 MB). The risk is that the Pojav startup code may try to load them, so I'd test by removing them in a build.
+
+**5\. The server jar is 115 MB**, of which about 55 MB is the Kotlin compiler (only needed for 2 plugin scripts) and about 21 MB is fastutil. As I said before, stripping the compiler could break those two plugins, so I'd only do it with your OK. Jar shrinking could also trim fastutil, but the server loads plugins by reflection, so that is riskier.
+
+**6\. About 15,000 lines of Java are Minecraft-launcher code** for custom controls, gamepad, gyro, GLFW, the Minecraft game screen and the runtime manager. All of it is unreachable now, but only about 5 MB of the app is code, so removing it won't visibly speed anything up. It would make the project much easier to maintain. Code shrinking (R8) is switched off, so none of that dead code is stripped from the build.
+
+## Low impact
+
+-   A background thread (`SPMain-fill`) wakes every 700 ms forever to resize the window. It's cheap, but it could stop once the size settles.
+-   The offline path rewrites the bot config and copies `compat.jar` on every launch. Both are tiny.
+-   The first-run unpack of the 832 MB cache is one-off and I/O-bound, so there's little to gain there.
+
+## What I'd do first
+
+1.  Remove the debug flags and add the manual runtime flag options (items 2 and 3), then you test which feel better.
+2.  Rewrite the screen copy (item 1).
+3.  Test removing the unused native libraries (item 4).
+4.  Clean out the dead launcher code (item 6) once the above is stable.
+
+Tell me which of these you want me to start on.
+
+### Prompt
+
+Start with the highest impact
+
+### Response
+
+The three highest-impact changes are in build `singleplayer-99`, and it compiled on CI. I haven't run it on a phone, so please test it.
+
+Download: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-99/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-99/2012scape-singleplayer.apk)
+
+**I made one mistake in the review.** I said the game's Java side allocates a new screen array every frame. It doesn't, because it reuses one. The waste was on the Android side, which made two extra full-frame copies and a new array every frame.
+
+**1\. Screen copy:**
+
+-   **Buffer reuse:** the frame buffer is now allocated once and reused, so the per-frame allocation and garbage collector churn are gone.
+-   **Fewer copies:** the native bridge compares the new picture with the last one and does one memory copy only when something changed.
+-   **Skipped frames:** when the picture is identical, such as on menus or when idle, the frame isn't redrawn at all. It still redraws once a second as a safety net.
+-   **What to check:** that the game still updates smoothly and nothing freezes or flickers. A freeze would point to the skip-unchanged logic.
+
+**3\. Debug flags:** the LWJGL debug flags are gone from every launch.
+
+**2\. Runtime tuning:** two new manual options sit under Advanced in Settings, both on "Java default" until you change them.
+
+-   **Garbage collector:** Java default, Serial or Parallel.
+-   **Code compiler:** Java default or Fast start (simple compiler only).
+
+The runtime options are experimental. I can't promise this old Java build accepts every flag. If the game won't start after you change one, set it back to Java default. Whatever you try, tell me which combination feels better, or whether it was slower or crashed.
+
+I haven't done the class-cache idea for startup. It needs an experiment on a real phone first, so I'd do it after you've tried these.
+
+### Prompt
+
+The new stuff works. I used serial and the simple compiler and I was able to bump it up to 60fps and things do seem to be running better.
+
+What next?
+
+### Response
+
+Good to hear that Serial plus the fast-start compiler gets you to 60 FPS. These are the next steps, most useful first.
+
+1.  **Faster startup.** Startup takes minutes right now. The bundled Java ships without a class cache, so it reloads every Java class on each launch. I'd add a one-time cache build on the phone, plus a Settings option to turn it off. It's an experiment: the old Java build may not support it, so it needs a phone test. I'd expect it to be the biggest remaining improvement.
+2.  **Remove unused native libraries.** About 34 MB: OpenAL, OSMesa, virgl, gl4es and ANGLE. I'd test removing them in a build, because the launcher startup code might still try to load them.
+3.  **Delete the old Minecraft launcher code.** About 15,000 lines of dead code. This won't make the app faster, but it makes the project much simpler and the app smaller.
+4.  **The shift key.** Still not working. I'd add a real "shift-drop" toggle (tap an inventory item and it drops) instead of chasing the raw key path.
+5.  **Strip the Kotlin compiler (about 55 MB).** Only worth doing if you're happy to risk the 2 plugin scripts that need it.
+
+I'd start with 1 and then 3, since 3 is safe cleanup. Should I go with that, or do you want the shift-drop toggle first?
+
+### Prompt
+
+First before anything I just want to know what are the 2 plug-in scripts and what do they do
+
+### Response
+
+The two scripts are small dialogue plugins, both for the generic "Man" and "Woman" townsfolk NPCs.
+
+-   **`plugins/generic-dialogues/man-dialogue.plugin.kts`** is the one that matters. When you click Talk-to on a Man or Woman, you say "Hello, how's it going?" and they reply with one of seven random lines, each with its own facial expression. Examples are "I think we need a new king" and "I've heard there are many fearsome creatures that dwell underground...". If these were broken, those NPCs would stop responding to Talk-to, or the plugin loader might log an error.
+-   **`plugins/examples/dialogue.plugin.example.kts`** is a sample, not real content. It sets up a "Man" conversation with a few options, such as asking about the town or quests. It's there to show developers how to write a dialogue plugin.
+
+So stripping the Kotlin compiler would risk breaking Man and Woman small talk, which is minor. The ~55 MB it frees is small next to the 832 MB cache. I could rewrite those two as normal compiled server code, and then the compiler wouldn't be needed at all. That's a safe way to get the 55 MB back. Tell me if you want it done.
+
+### Prompt
+
+Yea that sounds great rewrite it and get rid of the compiler. You can also go ahead with 1 and 3 from the list I've also attached a list of more phrases for the bots I'd like you to add to their list
+
+### Response
+
+The new build is `singleplayer-101`. The server boots on a PC test with no errors, but I haven't run it on a phone. The APK is now about 912 MB, down from about 1.01 GB. That includes the Kotlin compiler removal.
+
+Download: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-101/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-101/2012scape-singleplayer.apk)
+
+-   **Man/Woman dialogue:** the two scripts are now ordinary compiled Java (`TownsfolkDialogue`). The example script was only a developer sample, so it's gone. In the PC test the server started and reached the client login screen. I didn't log in, so the Talk-to replies themselves aren't tested. Please click a Man or Woman and check you get a random reply.
+-   **Kotlin compiler:** removed from the server jar, which is now 61 MB instead of 115 MB. This should also speed up loading, since the server no longer compiles scripts at startup.
+-   **Bot phrases:** I merged your 1000 phrases into the existing lists, and 337 of the originals were kept, so the lists now hold 1,337 phrases after removing duplicates. The pools are the same 18 as before.
+-   **Startup:** the class-cache idea has not been done. It needs the game's Java to build a cache in a separate run, and I can't test that safely without a phone. Instead there's a new manual setting under Advanced, **Startup class checks**, which can skip Java's safety check of the game's code and shorten loading. It's experimental and set to Java default until you change it. If the game won't start, set it back.
+-   **Old Minecraft code:** I only removed the five unused Minecraft settings screens, about 500 lines. The rest of the old launcher code is tangled into the parts the game still uses, so deleting it blind could break the build for no speed gain. The tangled part is about 15,000 lines, and removing it would be a larger, riskier cleanup.
+
+Please check:
+
+-   Do Man and Woman NPCs reply?
+-   Do the bots use the new phrases?
+-   Does the "Startup class checks" option shorten loading, and does the game still start?
+
+### Prompt
+
+The talk-to is broke. It just says "nothing interesting happened" then gives a number you can see it in the attached screenshot.
+
+The Startup class checks crashed the game back to my phone's home screen
+
+And is there anyway we can have 1 or 2 more higher fps settings?
+
+### Response
+
+Testing whether the plugin registers at all, on the PC with the build's server jar.
+
+### Prompt
+
+The talk-to is broke. It just says "nothing interesting happened" then gives a number you can see it in the attached screenshot.
+
+The Startup class checks crashed the game back to my phone's home screen
+
+And is there anyway we can have 1 or 2 more higher fps settings?
+
+### Response
+
+Both handlers register. Committing and building.
+
+Build `singleplayer-103` is ready and compiled on CI. The plugin-registration check passed on a PC test, but I haven't played it on a phone.
+
+Download: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-103/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-103/2012scape-singleplayer.apk)
+
+**Talk-to:**
+
+-   **What was wrong:** the number in "Nothing interesting happens.14959" is the NPC's id (the server shows it to Admin accounts). Looking those ids up, they are Burthorpe Refugees and Sister Judith. They never had any dialogue in the server. The two scripts I replaced only covered Man and Woman, so removing the Kotlin compiler didn't break this.
+-   **The fix:** any NPC that has a Talk-to option but no dialogue of its own now gives a short friendly reply from a pool of 8 generic lines. NPCs with their own dialogue are matched first and never reach this fallback, and Man and Woman keep their original lines. I couldn't click through the game on a phone to confirm the replies.
+
+**Startup class checks:**
+
+-   **Crash:** I've removed this option. I can't tell from here whether Java rejected the flag or the game's converted code needs those checks. I wasn't willing to leave an option that crashes the app.
+-   **Faster startup:** the stripped Kotlin compiler is the likely main startup win, so compare against build 99. If you want to try again, "Export logs" right after a crash would show the actual reason.
+
+**FPS:** the Frame rate limit now also offers 90, 120 and Unlimited. It only controls how often the app redraws the screen. The game decides how many frames it produces, so options above 60 may look the same if the game doesn't render that fast. Tell me what you see.
+
+### Prompt
+
+Ok the talk-to man works I was having trouble finding a woman but I'm just gonna assume it works for now. The higher fps doesn't really help on my phone but maybe it could better on others if they play my app.
+
+Is there other ways to improve and make things smoother. The fps just isn't where it needs to be(video attached)
+
+I've also attached analysis from ChatGPT, Manus, and Grok please read through them and let me know what you think
+
+### Response
+
+I'll look at your video first, then check the reviews' claims against the actual code.
+
+Quick status: your video shows ~50 fps in calm moments but ~10 fps while the camera rotates in the forest, so the game's own software renderer looks like the limit, not the app's screen bridge. I'm now fixing the real bugs the reviews found (renderer thread restarts, a stale-pointer risk in the native bridge) and adding an optional "Show performance stats" switch (off by default) so we can measure instead of guess. Full opinion on the three reviews follows once the build is done.
+
+Now the Java presenter rewrite.
+
+Build 105 is up. Your video shows that the game's own renderer is the bottleneck, not the app's screen bridge. I added a way to measure that and fixed the bugs the reviews found.
+
+Download: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-105/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-105/2012scape-singleplayer.apk)
+
+## What your video shows
+
+I counted how often the screen actually changed:
+
+-   **Calm moments:** about 50 fps.
+-   **Camera rotating in the forest:** about 10 fps.
+
+That drop happens when the whole 3D scene changes at once. The game draws its 3D in software on the CPU, and that is where the time goes. The screen bridge only copies the finished picture. Changing the frame-rate limit can't fix that, which matches what you saw.
+
+## What I think of the three reviews
+
+All three are mostly the same advice, and I only trust part of it.
+
+**Correct, and now fixed in build 105:**
+
+-   **Duplicate renderer threads.** Each time the screen surface was recreated (for example pause and resume), a new render thread started without stopping the old one. Only one runs now.
+-   **Stale native pointer.** The native bridge reused a pointer that is only valid on the thread that got it. After a surface recreation it could crash or misbehave. It is now per thread.
+-   **Canvas teardown.** A null or lost canvas could throw an error when the app paused. That is now handled.
+-   **Per-frame work.** The buffer size was reset on every frame, and the frame pacing drifted. Both are fixed.
+-   **Bots.** The minimum of one bot per region is gone, so a lower setting really means fewer bots.
+-   **"Unlimited" label.** It was really 240, so I renamed it.
+
+**Overstated:**
+
+-   **The pixel compare and copy cost.** They treat the full-frame compare as a major cost. It reads about 2.5 MB per frame, which is small next to a game frame taking about 100 ms.
+-   **The world server thread priority.** I believe the Java runtime on Linux and Android ignores Java thread priorities by default, so changing it probably does nothing. I haven't tested that.
+-   **Lower resolutions like 720 and 720p.** The client's window has a minimum of about 765×540, so going below that clips the picture. Smaller widths also gain less than the review's table suggests, because the height can't go below 540.
+
+**Good but big:** a generation counter in the Cacio screen library, a GPU presenter, and a real OpenGL renderer. These make sense only if measurements show the bridge matters. The OpenGL port needs Jagex native libraries we don't have, so it is a large project.
+
+## What's new in build 105
+
+-   **Show performance stats** (Settings, Advanced, off by default). It puts a line in the top-left corner like "game 11 fps | bridge 0.4 ms | blit 3 ms" and writes it to the log. If the bridge and blit numbers are small, the game's renderer is the limit and presenter tricks won't help.
+-   **Smallest (800 wide)** render resolution. That is about 33% fewer pixels than 1200. This is the real lever, because the game's renderer cost scales with pixel count.
+-   The frame-rate options now end at "240 FPS (highest)".
+
+Nothing is applied automatically. You choose both new options yourself.
+
+## Ways to get smoother, besides the FPS setting
+
+1.  Set the resolution to 800 and the bots to a quarter or off, then compare the camera-rotation test.
+2.  Try the in-game Graphics settings (lighting, ground blending, water, particles). Some of them may cut software-rendering work. I don't know which ones the Darkan client actually honors, so this is worth a quick try.
+3.  Turn stats on and send me a screenshot while rotating the camera, once at 1200 and once at 800. Then I can say what is limiting you.
+
+The Man talk-to works. I'll treat Woman as working too, since you haven't been able to find one yet.
+
+### Response
+
+Your two videos show the game itself is slow, not the app's drawing code. Reducing the resolution barely helped.
+
+| Run | Resolution | Game fps | Bridge | Blit |
+| --- | --- | --- | --- | --- |
+| Video 1 | 1200×596 | 6–9 | 2.7–4.9 ms | 3–4.6 ms |
+| Video 2 | 800×540 | 7–11 | 1.8–2.9 ms | 3–4 ms |
+
+-   **Bridge and blit:** these cost about 7 ms per frame in total, out of roughly 120 ms per frame. Presenter fixes like a GPU upload or a frame counter can't help, so I won't build them.
+-   **Resolution:** 800 wide has about 40% fewer pixels than 1200, but only gained about 1–2 fps. Drawing pixels isn't the main cost. The time goes elsewhere, either in the game's 3D scene work or in competition with the other work on the phone's CPU.
+
+I can't see which settings you had on. My top suspect is **Code compiler = "Fast start"**. It limits Java to its simplest compiler, which suits quick startup but can run a heavy loop like the game's renderer at about half speed or worse. You mentioned using "the simple compiler" earlier. The reviews also flagged this setting.
+
+**Your next test:** stay in the same forest spot and rotate the camera for about 10 seconds each time. Keep the stats switch on and send me the numbers.
+
+1.  **Code compiler = Java default**, 800 wide. This is the biggest one to check.
+2.  The same, plus **Bots = Off**. This shows how much the simulated players cost.
+3.  **Garbage collector = Java default**, if you still have it on Serial. This is lower priority.
+
+If run 1 jumps, the fast-start setting was the problem and I'll reword its description so it doesn't look like a speed boost. If only run 2 helps, the server's bots are the bottleneck, and I can look at trimming their work. If none help, I'll add a log of garbage-collection pauses and which CPU cores the game runs on.
+
+### Prompt
+
+Yea I was using fast start, serial, quarter bots the last test.
+
+This test was no bots, Java default, and serial
+
+### Response
+
+Build 107 failed, so I'm looking at the CI log to see why.
+
+Build 109 is ready. The first attempt, 107, failed because I forgot to add the new profiler file to the build script, and that is fixed.
+
+Download: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-109/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-109/2012scape-singleplayer.apk)
+
+## What your last test showed
+
+With no bots and the default compiler (still Serial GC), the game ran at 10–14 fps. The earlier test with fast start and a quarter of the bots ran at 7–11 fps. Those were different places in the world, so the comparison is rough. Turning bots off and fixing the compiler help a little, but neither is the main limit. The game's software renderer is still slow on your phone, at roughly 80–100 ms per frame.
+
+## What's new
+
+I added a **Profile the game (for debugging)** switch in Settings under Advanced. It is off by default and applies the next time you start the game. Every 15 seconds it writes this to the log:
+
+-   which threads use the most CPU and which CPU core each last ran on
+-   the clock speed of each core
+-   which methods the busiest threads are running
+
+That will show whether the time goes into the 3D drawing code, into scene or model work, or into garbage collection. It will also show whether the game is stuck on your phone's slow cores or being throttled.
+
+## What to do
+
+1.  Turn on **Profile the game** and keep **Show performance stats** on.
+2.  Play about a minute, rotating the camera around the forest or town.
+3.  Leave the game, then use the launcher's **Export logs** button and send me the file.
+
+The profiler costs a few percent of speed, so ignore the fps shown during that run.
+
+### Response
+
+The profiler shows the slow part: the game's own 3D drawing code, running on one CPU core.
+
+**What the log shows (12 reports, about 3 minutes):**
+
+-   **Game thread:** it was busy 85–90% of a core. Close to two thirds of its time went into three methods of one class, `ChoppyItemFixClass`. I looked at the class in the client jar, and it is the scanline pixel filler, the inner loop that paints triangles pixel by pixel. So the game was pixel-fill bound, not stuck on the world server or the bridge.
+-   **Screen bridge:** it took about 1.3 ms plus 2.5 ms to blit, out of roughly 70 ms per frame. That is under 6%.
+-   **Speed:** 13–14 fps at 800×540, with the game thread running on your faster cores (cpu6 and cpu7).
+-   **Throttling:** those fast cores often dropped from 2400 MHz to 1000–1700 MHz. That is phone heat management, and it costs speed whenever the game is heavy.
+-   **Compiler:** Java's optimizing compiler kept one core about 70% busy the whole time, even after a few minutes. That is mild competition for the phone's memory, but not the main cost.
+
+**Why resolution didn't help much:** 800×540 is already the smallest size the client window allows, so there is nowhere lower to go.
+
+**What I'd try next, in order:**
+
+1.  **Switch the game's screen size to Fixed.** I think this is the best lever and costs nothing. In the game's settings (Display or Graphics), set the screen size to Fixed instead of Resizable. In Fixed mode the 3D view is only about 516×338 pixels, versus nearly the whole 800×540 window now. That is roughly 2.5 times fewer pixels to paint. I can't check the exact menu name from here, so tell me if you can't find it.
+2.  **Check the in-game graphics options.** Turn down anything that adds per-pixel work, such as lighting, shadows, water and fog detail.
+3.  **Run a clean A/B of the compiler setting.** Stand in one spot with bots off and compare Java default against Fast start. Your earlier comparison used different places, so it doesn't tell us much.
+
+If Fixed mode helps, I can add an option that starts the game in Fixed mode, so you don't have to change it by hand each time. I can also make it a manual setting if you want.
+
+### Prompt
+
+I don't want to make the experience worse I want to find solutions
+
+### Response
+
+Understood. I won't cut quality, and Fixed mode would have made the picture smaller, so I'm dropping that idea. I'll find out why the game's pixel-fill code runs slowly. That code is slower than it should be for this size of picture, so something else may be wrong. My main suspect is Java's optimizing compiler failing to compile the biggest drawing methods. I'm adding a compiler log to the profile switch so we can check.
+
+Build 111 is ready: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-111/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-111/2012scape-singleplayer.apk)
+
+The only change is that **Profile the game** now also writes Java's compilation log. That log shows whether the 3D drawing methods get fully optimized or get stuck in the slower mode.
+
+**To run it:**
+
+1.  Settings, Advanced: turn on **Profile the game**.
+2.  Set **Code compiler** to **Java default** and bots to **Off**, then keep your usual resolution.
+3.  Play about 2 minutes. Walk around and rotate the camera, then exit the game.
+4.  Use **Export logs** and send me the file. The log will be larger this time.
+
+I'll look for those methods in it, and the answer decides the next step:
+
+-   If they are stuck in a slow mode or failing to compile, I can fix it with a Java setting. It would be a new manual option, and you'd choose it yourself.
+-   If they are fully optimized and still slow, the code is simply slow on this chip, and I'll look at a different fix. I'll keep quality as it is.
+
+### Response
+
+Build 113 is ready: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-113/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-113/2012scape-singleplayer.apk)
+
+**What I found:** Java's optimizing compiler keeps discarding the optimized 3D drawing code and rebuilding it. That happened 34 times in the rendering classes during your session, in bursts when the scene changed. While it rebuilds, the game runs slower code for a few seconds. This fits your fps swinging between 7 and 15 and the one CPU core that never seemed fully used. I haven't proven it is the whole cause. Everything else we measured, including the screen bridge and the resolution, is minor.
+
+**What's new:** a third **Code compiler** choice, **Steady (fewer re-optimizations, experimental)**. It stops the optimizer from gambling on code paths, so it has nothing to throw away. The code may run slightly slower at its best, but it should stop the sudden drops. It doesn't change how the game looks, and it only applies if you pick it.
+
+**To test it:**
+
+1.  Set **Code compiler** to **Steady**. Keep bots off and the resolution you've been using.
+2.  Turn **Show performance stats** on.
+3.  Stand in the same forest spot as before and rotate the camera for about a minute, then walk around.
+4.  Send me a screenshot or video that shows the fps numbers.
+
+If the fps is steadier or higher, I'll keep it as a recommended option. If it isn't, the flag didn't help and I'll try something else, such as a Java setting that gives the compiler a bigger or faster budget.
+
+### Response
+
+The Steady compiler option removed the constant recompiling, but your fps didn't improve, so that wasn't the cause.
+
+-   **Recompiling gone:** the log shows 0 drawing-code deoptimizations, down from 34 before, so the option did what it was meant to. Overall deoptimizations fell from 204 to 6.
+-   **FPS unchanged:** 44 readings at 800×540 gave a median of 10 fps, an average of 9, and a range of 3–14. Before, it was 7–15.
+-   **Where the time goes:**
+    -   The game's drawing thread is about 80% busy. About two thirds of that is in three pixel-filling methods.
+    -   It runs on your phone's fast cores (cpu6 and cpu7) at 2.4 GHz, so a slow core is not the problem. Those cores sometimes drop to 1.0–1.7 GHz from heat.
+    -   I looked at the main filling method. For every pixel it blends 12 separate values (texture position, lighting and so on). That is the game's detailed software shading, and on this chip it is simply heavy work. It is not a bug in the app or the settings.
+
+Since the setting didn't help, I'll mark it "(no gain measured)" in the next build rather than leave it looking like a fix. It is not applied unless you pick it.
+
+**Options from here:**
+
+1.  **Split the drawing work across several cores.** Your phone has 8 and the game uses one. This is the one real fix that keeps the picture exactly as it is. It's a big, risky change to the game's renderer, and I can't test it without your phone, so it would take several rounds of builds. Doing it by changing the game's compiled code is a long shot.
+2.  **Test the in-game graphics options.** Lighting, shadows and water detail change that per-pixel work. You'd decide whether the look is acceptable, and I'd measure the gain from your logs.
+3.  **Accept ~10–14 fps on this phone,** and treat faster phones as the target for the higher settings.
+
+I can't promise the first one works, so I'd start with the second as a quick test. Do you want to try that, or should I start on the multi-core approach?
+
+### Prompt
+
+These can't be the only options left. Do a deep analysis/code review and see if there's anything else we can try. I want to hear ALL options, all the way to doing a complete rewrite to make it run natively on android. Don't skip any. Explain them and how to implement them and roughly how difficult and how long it would take. Stop recommending things that just make the experience worse.
+
+### Response
+
+I'm opening a doc for the full options report first, then I'll check each option against the actual client and runtime before writing it.
+
+Outline is up; now researching the client and runtime options.
+
+Section one is filled. Now checking the client, the runtime and the upstream sources so the options rest on facts.
+
+Research done. Filling the sections of the options report now, starting with the quick wins.
+
+[2012scape mobile: every option for faster rendering](https://claude.ai/artifact/MXfF3Sw6ggLV4GWrn5svp1) is ready. Read it over, edit inline, or comment.
+
+### Prompt
+
+Send it to me in a .txt file for download
+
+### Response
+
+The full options report is attached as `2012scape-mobile-rendering-options.txt`. It is the same content as the doc.
+
+### Response
+
+I'll work from your brief, starting with the bottleneck evidence and the GPU route. First I'm pulling the upstream client source so I can read the rasterizer and renderer selection code myself.
+
+Working through the client source now. Found the `jaggl` Java classes in it, so I'm checking how they work.
+
+Still on the GPU path. The client's OpenGL renderer needs two native libraries we don't ship (jaggl and jaclib). I've confirmed Pojav's existing EGL/gl4es bridge can supply the GL context. I'm now reading how that bridge hands out a surface, so I can write the shim and a manual "Graphics: GPU (experimental)" setting. Software stays the default.
+
+### Prompt
+
+I've had Polydev work on the project(darkan-singleplayer) while you're gone. Review the repo/branch. I also had GitHub copilot work on a separate branch glowing-dollop. Examine that branch too and see if you can finish it's work and build an APK with the changes in that branch. After that let's figure out the next steps we can take. I'd also like to say when I play on the live server I get better fps for some reason up in the 20-50fps
+
+### Response
+
+I'm reviewing both branches now: first what Polydev added to darkan-singleplayer, then what Copilot did on glowing-dollop.
+
+Now make the GPU presenter a manual setting (software Bitmap presenter stays default), as you required.
+
+Pushed and the build is dispatched. While it runs, let me look at why online play is faster.
+
+Build run 123 passed; waiting for the second run (122) to publish its release.
+
+I built an APK from the merged work, but I couldn't find a branch called `glowing-dollop`, so I merged `gles-renderer-experiment` instead. The APK compiles and published; I haven't run it on a phone.
+
+**The Copilot branch.** `glowing-dollop` isn't in `Sammy-Salt/2012scape-mobile`, and I can't open a repo by that name. If it's a separate repo, or a branch on a fork, give me the link and I'll review it too. `gles-renderer-experiment` was the only unmerged branch. It adds `GLESCanvasView`, which uploads the game frame into an OpenGL texture instead of copying it into a bitmap. It also adds letterboxing with matching touch mapping.
+
+**What I changed in it.** The branch swapped the screen view for good, which breaks your rule that new things are never applied automatically. I made it a switch under Advanced called "GPU screen presenter (experimental)", off by default. I also added a log line for it that shows when "Show performance stats" is on.
+
+**What Polydev did.** Its four commits touch `AWTCanvasView.java` and `awt_bridge.c`, plus an `AGENTS.md` notes file. I found no bugs: the JNI array handling is sound and it caps polling at 120 Hz. It also slows polling to about 20 Hz when the picture hasn't changed. Its notes say it had no compiler or device, so its speed-up claims are unmeasured. I'd expect little change, because the screen copy was only about 2–7 ms of each ~100 ms frame. The same goes for the GPU presenter. It should look smoother at 120 Hz, but it won't fix the rendering cost.
+
+**APK:** `singleplayer-122`, commit `f01e7289e`, on branch `gles-presenter-merge`: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-122/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-122/2012scape-singleplayer.apk)
+
+**Why online might be faster (20–50 vs ~10).** I haven't measured this, so these are hypotheses, most likely first:
+
+1.  **Graphics settings.** The offline client may be running at its default, heavier detail (lighting, ground blending, draw distance, water, anti-aliasing). Your online account probably has saved settings that cost less per pixel. I can compare the two directly.
+2.  **Scene.** Your forest camera-rotation test is the worst case, and online areas usually have less on screen.
+3.  **Server load.** Offline runs the world server and bots in the same Java process, so they compete for CPU and memory. Earlier tests showed bots cost a little, not enough to explain a 2–4× gap.
+4.  **Different client.** Online uses the live Darkan client, which may differ from the v0.16.0 one bundled offline.
+
+**Test that would tell us.** Play online and offline in the same spot with "Show performance stats" and "Profile the game" on, and send me both logs. If the profiler shows the same rendering code dominating in both, it's settings or scene. If not, it's the client version or server load.
+
+**Next steps, in order:**
+
+1.  Run the online-vs-offline comparison above. It's cheap and could give a large gain with no quality loss.
+2.  Try `singleplayer-122` with the GPU presenter switched on and compare the logged fps.
+3.  Build the client from source in CI, which the other options depend on.
+4.  Then the heavy rendering work: the GPU path through `jaggl`/`jaclib` over gl4es, or a native multi-core filler. I had started on the GPU shim before this; it needs a device to test, so I'd do it in small steps against your phone.
+
+Sources: none; this is from the repo and CI.
+
+### Prompt
+
+I can't use the damn mouse again. I can't click auto setup/ leave alone again
+
+### Response
+
+Push builds don't publish a release; only the manual dispatch does. Dispatching one for the fixed commit.
+
+The mouse bug was mine, and I've fixed it in a new build, `singleplayer-125`. I haven't tested it on a phone. The fix is a one-line correction to the touch mapping.
+
+**What went wrong.** When I merged the GPU screen presenter into the build, I changed how taps map onto the game screen. With the presenter off (the default), the touch code used a 1×1 area instead of the full screen. Every tap therefore landed in the bottom-right corner. Your log shows `game pos 800,540` on every touch, which is that corner. It affected anyone using the standard presenter, so `singleplayer-122` was broken for you.
+
+**The fix.** With the standard presenter, taps now map across the whole view as they did before. The GPU presenter's letterbox mapping is unchanged.
+
+**Build:** `singleplayer-125`, commit `567578fb8`: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-125/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-125/2012scape-singleplayer.apk)
+
+The release is up and its APK link is live, but the GitHub run that produced it was still finishing when I checked. If the link doesn't download, wait a minute and try again.
+
+You mentioned not being able to click auto setup / leave alone. I took that to be the same bug, since I can't see that button in the log. If it still doesn't respond in `singleplayer-125`, tell me which screen it's on.
+
+### Prompt
+
+the mouse clicks are working. The first video is online which clearly runs worse now. And the second is offline with no bots and still runs like crap
+
+### Response
+
+Both videos and the log show the same slowdown as before. The game is still slow because the CPU renderer is slow, and the recording runs aren't a fair online-vs-offline comparison.
+
+**What the offline log shows (no bots)**
+
+-   Game speed is 7–17 fps, about the same as before. The bots weren't the cost.
+-   About 60% of the game thread's time is the same triangle-filling code as in earlier runs (`ChoppyItemFixClass.method2434`, `2424` and `2427`). Another 8–10% is `JavaRenderer.method14359`.
+-   The game thread is only 57–78% busy, so it spends 25–40% of the time waiting on something. The profiler couldn't say what, which is why I've added a wait report (below).
+-   The compiler thread is busy 47–89% of the time even late in the session. Steady JIT mode removed the re-optimizations earlier but didn't change fps.
+-   In one report the six slower cores were down at 700–750 MHz, so heat throttling is part of the picture.
+-   Polling for new frames costs about 3 ms and 120–170 ms of CPU per second, even when the game only produces 14 fps. That's a second-order cost.
+
+**The online video.** Online also showed 5.6–11.6 fps. It's a different, lighter-looking area at 800×480. So it's a different scene and a smaller window, not a clean comparison.
+
+**Both runs had Profile the game on.** The profiler pauses the whole game about 33 times a second to read stacks. Your earlier 20–50 fps online was almost certainly measured without it. If you turn Profile off and keep only Show performance stats, the numbers should come out higher. I can't say how much.
+
+**New build.** I added a wait report to the profiler: for the busiest game threads it now lists what they're blocked on when they're not running. That should show what the game thread waits on for 25–40% of the time. If it's a lock shared with the screen copy, it's cheap to fix without touching quality. The build is dispatched (commit `0916a43d8` on `gles-presenter-merge`); I haven't confirmed it finished.
+
+**Two runs for you**, same spot each time, using the new build:
+
+1.  Online and offline with **Profile off** and Show stats on. Check whether online really gets 20–50 fps again.
+2.  Offline with Profile on for about 60 seconds, then send the log. I'll read the wait report.
+
+### Prompt
+
+It's not thermal throttling that's ridiculous. It can't heat up that much in 2 minutes especially when I'm sitting in 30° F weather
+
+### Response
+
+You're right, and I was wrong to point at throttling. The log doesn't show it. In every report here the two fast cores (cpu6 and cpu7), which run the game thread, sit at 2400 MHz. The 700–750 MHz I quoted was the six slower cores at one instant. Those cores were mostly idle, so the governor had clocked them down. That's normal idling, not heat. Earlier runs did show the fast cores dropping to 1.0–1.7 GHz at times. That could be the governor or power limits, so I won't call it heat either.
+
+So the slowdown is not thermal. The rendering code is the cost, and the game thread also spends a lot of its time waiting. That waiting is what the new profiler build is meant to explain.
+
+### Response
+
+This is the same mission brief you sent earlier, so I'm carrying on with it, not restarting. The build for the profiler update is done.
+
+**Build:** `singleplayer-126`, commit `0916a43d8`, branch `gles-presenter-merge`: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-126/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-126/2012scape-singleplayer.apk)
+
+It has the touch fix, the optional GPU presenter, and the wait-reporting profiler. I haven't run it on a phone.
+
+**Where the brief stands.** I checked the current branch and latest commits first, as asked.
+
+| Item | Status |
+| --- | --- |
+| 1\. Real bottleneck | Measured. The Java triangle filler is about 60% of the game thread and the screen copy is 2–7 ms. |
+| 2\. Software rasterizer | Not yet changed. This is the next big piece. |
+| 3\. GPU path | Investigated, not built. The client's OpenGL renderer needs two native libraries (`jaggl` and `jaclib`) that aren't in the app. I've mapped what they must do, but no code is written or tested yet. |
+| 4\. Presenter and JNI | Done, and it isn't the main cost. |
+| 5\. Multi-threading | Not yet started. |
+
+**What I need to know before the next step.** The game thread is idle 25–40% of the time and the profiler didn't say why. The `singleplayer-126` wait report answers that. If it's a lock shared with the screen copy, that is cheap to fix with no quality loss and I'll do it first. If it's not, I go straight to the GPU path.
+
+Please run `singleplayer-126` offline with Profile on, in the forest, rotating the camera for about 60 seconds, and send the log. I'll read the wait lines before choosing between the lock fix and the GPU path.
+
+I'm not guessing which is likelier. The GPU path is the one that could change the result on this phone, but I can't validate it without your device, so I want the cheap cause ruled out first.
+
+### Prompt
+
+Fix the Software rasterizer. I'm tired of investigating. Make some progress already. I'm tired of nonsense testing that isn't getting us anywhere.
+
+### Prompt
+
+Ok I worked on the project with ChatGPT while you were gone. Examine the repo darkan-singleplayer branch. Examine the chat I've attached. We got the fps up some. Online works now but I'm having an error with offline mode (see screenshot). I've attached the log after letting it sit on the error popup for a couple minutes
+
+### Response
+
+Compiles. Now waiting for CI, and checking the rest of the log and the ChatGPT chat while it runs.
+
+Offline mode should work again in `singleplayer-145` (commit `cf650ac48`), but I haven't run it on a phone. It compiles and CI passed.
+
+**Cause.** The crash was a bug in the scanline speed-up that ChatGPT and you added (`scripts/patch-rasterizer.py`). Your log shows `ArrayIndexOutOfBoundsException: Index 156800 out of bounds for length 4096` in `ChoppyItemFixClass.method2424`, which the game reports as `error_game_crash`.
+
+The patch added a fast row counter but left the loop's original row-table lookup in place. The table was therefore indexed twice, and the second lookup used an already-converted row number. I confirmed this by running the patcher on the v0.16.0 source: all four loops had the duplicate lookup.
+
+**Fix.** The loop header no longer repeats the lookup, and the patcher now fails the build if that header isn't rewritten. All the speed-ups are kept; I changed only the broken part.
+
+**Build:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-145/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-145/2012scape-singleplayer.apk)
+
+**What I haven't done.** I haven't confirmed the other speed-ups in that patch draw identical pixels. They skip texture reads whose blend weight is zero and reuse divisions. I'm fairly confident they're exact, but I haven't checked it by pixel comparison. If you see wrong terrain colours or texture seams, tell me and I'll check that first. The chat said online was fixed. I didn't test that, and your log is from offline.
+
+Please try offline mode, then rotate the camera in the forest with Show stats on and Profile off. Send me the fps range.
+
+### Prompt
+
+Ok it's working again. It was 11-17.9fps hovering around 12fps.
+
+Ok I want to make some serious progress. I want a big change. We can always revert back or something if it doesn't work. What is the biggest thing we can do right now to gain some fps/performance
+
+### Response
+
+Short answer: spreading the software rasterizer across your idle CPU cores, with identical pixels. Let me check the code to see whether that's feasible before I commit to it.
+
+The biggest change available is to spread the software rasterizer across your idle CPU cores, drawing exactly the same pixels. I haven't started it yet, so everything below about speed gain is my estimate, not a measurement.
+
+**Why this one.** Your logs show one game thread drawing every triangle by itself. Six of the eight cores sit almost idle. About 60% of that thread's time is the triangle and scanline filler, and it runs one triangle after another with no parallelism.
+
+**How it would work.**
+
+-   The game thread stops drawing triangles itself. It records each triangle draw together with a snapshot of the draw state (textures, fog, flags).
+-   Worker threads each own a horizontal band of the screen. Each replays the full list in the original order but only writes its own rows, so draw order, depth testing and blending come out identical.
+-   Everything else that touches the screen (interface, sprites, text) waits for the workers to finish first, so nothing is drawn out of order.
+-   It would be a manual switch in Advanced, off by default, so your current build stays as it is. It can also be reverted.
+
+**Estimated gain.** The rasterizer is the larger part of the frame. With 3–4 workers and the game thread preparing the next frame at the same time, I'd expect roughly 12 fps to land somewhere around 18–25 fps. That's an estimate until I measure it.
+
+**Why this and not the others:**
+
+| Option | Possible gain | Main risk | Verifiable without your phone |
+| --- | --- | --- | --- |
+| Multi-core rasterizer | about 1.5–2× | Missing a place that draws to the screen causes visible glitches | Yes: I can compare against the original renderer pixel by pixel on my machine |
+| GPU path (the missing `jaggl`/`jaclib` libraries over gl4es) | Possibly much larger | Unknown whether it renders correctly on the Mali-G57; every fix needs a test on your phone | No |
+| Native ARM filler (NEON) | About 1.3–1.5× on its own | Moderate | Partly |
+
+The multi-core route is the one I can mostly prove correct before you touch it, which also means fewer test rounds for you. The GPU path could give far more but it's the one that needs many rounds on your phone. I'd do the multi-core rasterizer first. I'd add the native filler later, since it stacks with it, and keep the GPU path as the long shot.
+
+**What I'll do first.** I'll build the pixel-for-pixel check on my machine. It renders the same frame with the original code and with the banded version and compares them. I'll only give you an APK once that passes.
+
+### Prompt
+
+Let's do it!
+
+### Response
+
+Both runs match so far, but I need to prove the parallel path is actually being exercised and the triangles actually draw.
+
+Identical output with about 22,000 spans per frame going through the workers. Now a bigger soak across seeds and thread counts.
+
+### Prompt
+
+Let's do it!
+
+### Response
+
+The pixel-exactness test passes locally; the APK is building on GitHub now. Waiting on it.
+
+The multi-core drawing build is ready as `singleplayer-147` (commit `cb4d3f625`). It builds and the pixel check passes, but I haven't run it on a phone and I haven't measured any speed-up. The machine I tested on has only 2 cores, so I couldn't measure fps here.
+
+**Build:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-147/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-147/2012scape-singleplayer.apk)
+
+**What it does.** The game thread still walks every triangle as before. Instead of drawing each scanline itself, it records the draw and hands it to worker threads. Each worker draws only its own 16-row stripes, in the original order, so every pixel gets the same operations as before. Anything else that touches the screen (interface, sprites, text, the final present) waits for the workers first. That wait is inserted into 166 places automatically.
+
+**It's a manual setting, off by default.** Under Advanced, "Multi-core drawing (experimental)" offers Off, 2, 3 or 4 drawing threads. Off gives you exactly the previous behaviour. It applies the next time you start the game.
+
+**What I verified.**
+
+-   I drew random triangles of every type through the real rasterizer code, with random state changes and screen-touching events in between. The output matched the single-threaded renderer exactly (colour and depth, full-buffer checksums) for 6 random seeds × 2, 3 and 4 threads, 10 frames each, about 22,000 recorded draws per frame.
+-   The CI build compiles and publishes.
+
+**What I haven't verified.**
+
+-   Real speed on your phone.
+-   Real game frames. The check uses synthetic triangles, not the actual scene. If something looks wrong in the forest or town, such as flicker, stripes or missing sprites, tell me where and I'll look there first.
+-   Animated textures such as water could, in principle, show one frame of lag in the parallel version. I don't expect it to be visible.
+-   Online mode runs the official client, which this patch doesn't touch, so the setting does nothing there.
+
+**Please test** in the forest while rotating the camera, with Show stats on and Profile off. Run 3 threads and compare with Off. If 3 is better, try 4. Send me the fps ranges.
+
+### Prompt
+
+3 threads 14.3-21.9fps 4 threads 13.3-22.2fps When going crazy with the camera it bottoms out to those low numbers but after the initial drop it sits about in the middle while still going crazy rotating the camera for both
+
+### Response
+
+Thanks, that's useful data. 3 threads gives about 14–22 fps, against 11–18 before. Going to 4 threads gives nothing more.
+
+That means the workers are no longer the limit. The game thread is, either preparing triangles or waiting on the workers. I'd rather measure that than guess, so I'm adding a light, always-on stats line for the multi-core mode.
+
+Build is still compiling; polling until it publishes.
+
+Multi-core drawing is a real gain: your numbers are 14–22 fps with 3 threads against 11–18 before, roughly 40–50% better. The 4-thread result (13–22 fps) matches the 3-thread one.
+
+The new build, `singleplayer-148` (commit `855eadae2`), has the diagnostic line described below. The release was published when I checked, but the CI run was still wrapping up, so give it a minute if the download link misbehaves.
+
+**Build:** [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-148/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-148/2012scape-singleplayer.apk)
+
+**Why 4 threads doesn't beat 3.** Triangle drawing is now spread across cores, so the limit has moved. The remaining candidates are:
+
+-   the game thread preparing triangles (edge walking, texture lookups, scene traversal);
+-   the game thread waiting for the workers at each "barrier" point;
+-   uneven work between stripes.
+
+I can't tell which from your numbers, and I don't want to guess again.
+
+**What the new build adds.** With multi-core on, the game log now gets a line every 3 seconds starting with `[rast]`. It shows how many milliseconds per second the game thread spends waiting for the workers, how many waits per second, how many spans per second, and how busy each worker is. These figures decide the next step:
+
+-   If the game thread waits a lot while workers are busy, add workers or balance stripes better.
+-   If workers are mostly idle and the game thread doesn't wait, the game thread is the limit and the next work is moving more of the triangle preparation to the workers.
+
+**What I need from you.** One run only: 3 threads, Show stats on, rotate the camera in the forest for about a minute, then send the log. I'll read the `[rast]` lines and pick the next change from them.
+
+### Response
+
+The log shows the workers are underused, so the next change is making the game thread cheaper. I'll start by reading the recording code.
+
+Your 3-thread log shows the extra cores are now mostly idle. Each worker is only about 42% busy, and the game thread waits on them just 4–13% of the time. The game thread's own work is the limit now: setting up triangles and recording about 150k spans per frame. I'm moving that triangle setup onto the workers too. I'll check it for pixel-exactness on my test harness before I build anything for you.
+
+Your log shows the multi-core drawing worked, but the extra cores are now mostly idle. The game's own thread is the limit.
+
+**What the log says** (3 threads, build singleplayer-148):
+
+-   Each drawing thread is busy only about 420 ms of every 1000 ms.
+-   The game thread waits on them just 40–130 ms of every 1000 ms, so adding more threads won't help. That matches 4 threads being no faster than 3.
+-   Each frame is about 150,000 small pixel runs. The game thread records every one, and the threads draw them.
+
+**What's left on the game thread.** It still does the 3D scene work, sets up each triangle, and records those runs. I can't tell from this log how that splits up. My rough guess is that recording is about 15–20% of it. Moving triangle setup onto the drawing threads could save only about 10–15 ms of a ~55 ms frame. It would also mean sharing the texture cache across threads. I can't run the game here, so I won't ship that blind.
+
+**Please do one more run to settle it:**
+
+1.  Use build singleplayer-148 (the one you already have).
+2.  Set Multi-core drawing to 3 threads and turn "Profile the game" on.
+3.  Play offline for about 2 minutes while rotating the camera, then send me the log.
+
+The profile will show where the game thread spends the remaining ~40 ms, now that pixel drawing is off it. Profiling slows the game down, so ignore the fps in that run. I'll build the next change from that breakdown.
+
+I've saved your 14–22 fps result to the project notes. Nothing has changed in the repo since commit 855eadae2.
+
+### Response
+
+Your profile run shows the game thread spends about 25% of its time recording pixel runs and about 15% on texture lookups. It also spends about 8–11% waiting on the workers. I'm adding a texture-lookup shortcut that returns the same pixels, and I'm checking it can't upset the cache before I build anything.
+
+I pushed a texture-lookup speed-up as commit 45d83c1f7. It returns the same pixels as before, and the CI build is running. I'll send you the link when it finishes.
+
+Build singleplayer-151 is ready. It's commit 45d83c1f7, and CI passed.
+
+**What changed:** your profile showed the game thread spending about 15% of its time looking up textures. Each textured triangle went through a locked search of the texture cache. The game now remembers the textures it has already fetched this frame, so repeat lookups skip that search. The pixels are identical, and the memory empties whenever the real cache changes.
+
+**Not measured yet:** I couldn't test this on the real game here. The checks I did run are that the patched game code compiles and that the multi-core pixel test still gives identical results. Pixel-for-pixel, the texture shortcut can't change anything, but I haven't measured how much faster it is. I'd guess 5–8 ms of a ~55 ms frame, which is only an estimate.
+
+**One test run:**
+
+1.  Install [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-151/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-151/2012scape-singleplayer.apk)
+2.  Set Multi-core drawing to 3 threads, with Profile off.
+3.  Rotate the camera the same way as last time and tell me the fps range. The earlier result was 14–22.
+
+**What's left on the game thread** after this: about 25% is recording pixel runs for the workers, and about 8–11% is waiting for them. If the fps gain is small, those two are next.
+
+### Response
+
+The texture speed-up in build 151 made no measurable difference.
+
+|  | Build 148 | Build 151 |
+| --- | --- | --- |
+| Average fps (excluding the load screen) | 15.1 | 15.1 |
+| Range | 6.9–28 | 6.6–25 |
+| Game thread waiting on the drawing threads | about 60 ms/s | about 116 ms/s |
+
+You were spinning the camera in both runs, so the scenes differ a little. Even so, the averages match exactly.
+
+The game thread does less work now, so it reaches the end of the frame sooner and waits longer for the drawing threads. Each drawing thread is still only about 45–50% busy. The frame time looks limited by waiting on the workers and by the game thread's own work, not by raw drawing speed. I can't say which from this log, because Profile was off.
+
+I'm not going to push more blind tweaks at this layer. The 3-thread build gives you about 15 fps average, up from about 12. Two things could go further:
+
+1.  **One more profile run on build 151** (3 threads, Profile on, about 2 minutes). It would show whether the texture lookups really disappeared and what the game thread is doing now. I could then trim what's left, like the recording and the end-of-frame wait. I'd expect a few more fps, not a big jump.
+2.  **The GPU path** (jaggl/jaclib over gl4es). It's the only change that could be a big jump. It's a large build I can't test without your phone, so it would take several test builds from you.
+
+Which do you want? I'd do the profile run first, since it costs you two minutes.
+
+### Prompt
+
+Profiler(log is attached) Then GPU
+
+### Response
+
+The profile confirms the texture lookups are gone from the game thread. Recording pixel runs for the workers is now its biggest cost, at roughly 30–35% of the game thread's time.
+
+I'm starting the GPU path now. It would redirect the client's 3D drawing through the OpenGL layer already in your app (gl4es) and onto the Mali GPU. The pieces are:
+
+1.  A native bridge that fills in the missing OpenGL pieces the client expects. I'm generating about 200 pass-through calls from the client's own list.
+2.  A switch to turn it on. It'll be a manual, off-by-default setting like the others.
+3.  A screen for the GPU to draw to.
+
+This is a big change and I can only compile it here, not run it. The first build will mainly show whether the GPU path works on your phone at all. It will fall back to the current renderer if something fails.
+
+### Prompt
+
+Profiler(log is attached) Then GPU
+
+### Response
+
+The first GPU build is pushed as commit fda405391. CI is building it now, which takes about 10 minutes. I'll send you the APK link when it finishes, along with how to test it.
+
+The first GPU build is ready: singleplayer-153, commit fda405391, and CI passed. I haven't run it. It compiles, but I don't know yet whether it works on your phone.
+
+APK: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-153/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-153/2012scape-singleplayer.apk)
+
+**What it does:** the new setting, "GPU drawing (experimental, offline only)", is off by default. When it's on, the game's own OpenGL renderer draws through the gl4es layer already in your app, onto a SurfaceView. If anything fails, the game falls back to the software renderer, and the log now says why.
+
+**To test:**
+
+1.  Turn on "GPU drawing" and turn on "Show performance stats".
+2.  Start Play Offline.
+3.  Send me the log, even if the game falls back or crashes.
+
+The log will have `[gpu]` lines, including the GL vendor and renderer names and a stack trace if it fell back. Those tell me whether the GPU path started and what to fix next.
+
+**What to expect:**
+
+-   It's unlikely to work perfectly first time. The client's OpenGL renderer is a large piece of code, and this is the first time anything has run it on Android. Problems could show up as a fallback to software, a black screen, or missing graphics.
+-   It covers offline play only, because the online client is the official jar and I can't patch it.
+-   Touch and clicks should work as before.
+-   The `[perf]` overlay and the `[rast]` numbers belong to the software path, so they won't apply when the GPU renders.
+
+### Prompt
+
+It was just a black screen with the buttons. The performance stats didn't even display.
+
+### Response
+
+Those only handle login, so they're fine. I'll commit and build.
+
+Your log shows why the screen was black. The game never tried the GPU. Offline mode always forces the software renderer, and my patch didn't override that. The software picture was still being drawn invisibly, which is why the stats overlay didn't show either. I've fixed both and pushed commit 3642e21fd. CI is building it now, about 10 minutes, and I'll send the link when it's done.
+
+Build singleplayer-155 is ready: commit 3642e21fd, and CI passed. This one should actually reach the GPU renderer.
+
+APK: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-155/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-155/2012scape-singleplayer.apk)
+
+**What changed:** with "GPU drawing" on, offline play no longer forces the software renderer, so the game now tries the OpenGL one. The stats overlay stays visible on top of the GPU picture.
+
+**To test:** turn on "GPU drawing" and "Show performance stats", start Play Offline, and send the log either way. Please also tell me whether you see the game, a black screen, or the software renderer, and what fps the overlay shows.
+
+The log should now have `[gpu]` lines and a stack trace if the renderer fails, so there will be something concrete to fix. This is the first time the client's OpenGL code has run on Android, so expect it to fail or fall back at first.
+
+### Prompt
+
+It crashed back to the play online/play offline
+
+### Response
+
+This time the GPU path got a long way, and your log shows the failure. The OpenGL layer (gl4es) started and the client's renderer began compiling shaders. The shaders all failed with "Undeclared variable g\_FragColor". gl4es was set up for GLES 3, but I created a GLES 2 context. I've fixed that so the two match, and I'm adding the GPU messages to the game log. The fix is pushed as commit 04a119eca and the build is running. I'll send the link in about 10 minutes.
+
+### Prompt
+
+It crashed back to the play online/play offline
+
+### Response
+
+Build singleplayer-157 is ready: commit 04a119eca, and CI passed.
+
+APK: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-157/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-157/2012scape-singleplayer.apk)
+
+**What changed:** the GPU bridge now creates its graphics context at the same GLES version gl4es is configured for. That mismatch caused the shader errors in your log. The bridge also writes `[gpu]` lines to the game log: the GLES version it picked and the GPU's vendor and renderer names.
+
+**To test:** use the same settings as before, with "GPU drawing" and "Show performance stats" on, then Play Offline. Send me the log whatever happens.
+
+**Two things to know about the log:**
+
+-   If the shader errors come back, they'll flood the log again. The attached log only kept the last 400 KB, so please also send what the screen shows (the game, black, or back at the menu).
+-   I'm not sure this fixes everything. The renderer may hit other missing OpenGL features, but each log should show the next one.
+
+### Prompt
+
+Make sure to update the Agents.md with every change you make
+
+### Response
+
+I rewrote AGENTS.md to cover everything done so far, and I'll add a line to it with each change from now on. It's pushed as commit 6fcbd4ac6.
+
+The old file was out of date. It said rasterizer changes couldn't be made in this repo, which isn't true any more. It now covers:
+
+-   the patch scripts, in the order the asset script applies them, with their measured results
+-   the GPU path: the native bridge, the setting, and the status of builds 153, 155 and 157
+-   the CI and dispatch commands
+-   your standing rules: new settings are manual and off by default, no visual-quality trade-offs, and report measured results separately from estimates
+
+I'm still waiting on your log from build 157 for the GPU test.
+
+### Prompt
+
+Black screen, crashed back to play online/play offline screen
+
+### Response
+
+Your latest log has the same shader error repeated thousands of times, which buried everything before it. The OpenGL layer bundled in the app is a modified fork, and it breaks the game's custom shaders however I configure it. The next build compiles the standard upstream gl4es, at a pinned version, and uses that for GPU drawing only. It also caps how much that layer can write to the log. This is pushed as commit a3d6ef544, and I've updated AGENTS.md with it. The build is running and I'll send the link in about 10 minutes.
+
+The CI build failed on my first attempt to compile the standard gl4es. I had left a few source files off the list. I've fixed that and checked the link on this machine this time. The corrected build is commit 5c6e8e326 and is running now. I'll send the link in about 10 minutes.
+
+Build singleplayer-162 is ready: commit 5c6e8e326, and CI passed. The standard gl4es compiled and linked.
+
+APK: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-162/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-162/2012scape-singleplayer.apk)
+
+**What changed:** GPU drawing now uses a standard upstream gl4es, built in CI at a pinned version, instead of the modified copy bundled in the app. The game log is also capped so a repeating gl4es error can't bury the earlier lines.
+
+**Test:** use the same settings (GPU drawing and Show performance stats on) and start Play Offline. Send me the log whatever happens, along with what you see on screen.
+
+**What the log should show:**
+
+-   A `[gpu] gl4es: libgl4es_gpu.so` line, which confirms the new build was used.
+-   The GL vendor and renderer names.
+-   Any shader error, now with the shader source, limited to about 400 lines.
+
+**What I don't know yet:** whether the shaders compile under standard gl4es. If they do, I expect other problems next, since this is the first time the client's OpenGL renderer has run on a phone. Each log should show the next one.
+
+### Prompt
+
+It went from a black screen to a white screen.
+
+### Response
+
+Only my test harness is missing includes. The code itself compiled in the main check.
+
+The white screen is real progress. Your log shows the OpenGL layer now runs on your Mali-G57. 66 of the client's shaders compiled. The 67th ("Waterfall2D") failed because it uses `output` as a variable name, which phone GPUs don't allow. I've added a fix that renames those words before the shader compiles. It's pushed as commit 5a0568fc8, and AGENTS.md is updated. The build is running and I'll send the link in about 10 minutes. Expect more small shader fixes like this one, taken one at a time.
+
+Build singleplayer-164 is ready: commit 5a0568fc8, and CI passed.
+
+APK: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-164/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-164/2012scape-singleplayer.apk)
+
+**What changed:** the Waterfall2D shader failure is fixed. Words that GLSL ES reserves, `output` and `input`, are now renamed before shaders compile.
+
+**Test:** use the same settings as last time (GPU drawing and Show performance stats on) and start Play Offline. Send me the log and a screenshot.
+
+**What I'm looking for:**
+
+-   Whether the shader errors stop or move on to a different shader. The log shows each failing shader's source and the compiler message.
+-   Whether the picture is no longer white.
+
+The log is capped so a repeating error can't bury the start. Please send it even if the screen stays white or you end up back at the menu.
+
+### Prompt
+
+Hey it loaded up and looks pretty good but the performance stats fps stayed at 0.0 and never changed.
+
+### Response
+
+That screenshot shows the game rendering on the GPU. The world, HUD and text all look right, and your log has no shader errors.
+
+The fps number stayed at 0.0 because the overlay was counting the old software frames. Nothing was reading the GPU frames. I've changed it to count the frames the GPU actually presents. In GPU mode the old software view now updates only about 4 times a second, since it only draws the stats. This is commit 626ab0cdd, and AGENTS.md is updated. The build is running and I'll send the link in about 10 minutes. After that, the real fps number will tell us how much faster the GPU is.
+
+### Prompt
+
+Hey it loaded up and looks pretty good but the performance stats fps stayed at 0.0 and never changed.
+
+### Response
+
+Build singleplayer-166 is ready: commit 626ab0cdd, and CI passed.
+
+APK: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-166/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-166/2012scape-singleplayer.apk)
+
+**What changed:** the overlay now counts the frames the GPU actually presents. It reads "GPU game N fps" instead of the stuck 0.0. In GPU mode the old software view updates only about 4 times a second, so it costs less CPU.
+
+**Test:** keep GPU drawing and Show performance stats on, then play offline. Please rotate the camera the way you did in the software tests and send me the log. I want to compare it with the software numbers (about 15 fps average with 3 threads, 12 without). Two things to tell me:
+
+-   The fps range you see, and whether it feels smoother.
+-   Anything that looks wrong compared with the software renderer: missing textures, odd colours, water or sky, flickering, or effects that don't show.
+
+### Response
+
+GPU drawing works, and it's faster than software. Your log shows 18–20 fps, mostly flat at about 20, against about 12 on the original software renderer and about 15 with 3 drawing threads. The video frames look right, with water, shading and text all correct and nothing reduced.
+
+The profile shows the game thread now spends about 40% of its time inside the OpenGL draw calls and is only about 57% busy. The flat 20 may just be the screen refresh rate rounding the frame time. I can't tell yet whether the limit is the game's draw calls, the GPU waiting, or the rest of the game.
+
+I've added a per-frame breakdown to the log. It shows time spent in OpenGL calls, in draw calls, waiting on the screen, and everything else. It's commit 8e174c6db, and AGENTS.md is updated. The build is running and I'll send the link in about 10 minutes. After that, one more play session will show where the remaining time goes.
+
+Build singleplayer-168 is ready: commit 8e174c6db, and CI passed.
+
+APK: [https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-168/2012scape-singleplayer.apk](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-168/2012scape-singleplayer.apk)
+
+**What changed:** the log now has a `[gpu] perf:` line every 3 seconds. For each frame it shows the fps, the time spent in OpenGL calls (and in draw calls alone), the time waiting at the screen swap, and the time for everything else on the game thread. It also counts draw calls per frame.
+
+**Test:** keep GPU drawing and Show performance stats on, with **Profile off** this time, because profiling slows the game and distorts the numbers. Play offline for about a minute, rotate the camera, and send the log.
+
+**What the numbers will tell me:**
+
+-   If most of the time is in the draw calls, the cost is in the OpenGL translation layer or the driver, and I can cut it.
+-   If most of the time is waiting in the swap, the screen refresh or the GPU is the limit.
+-   If most of the time is in "everything else", the game's own work is the limit again.
+
+### Prompt
+
+If its the games own work that's the limit again what's the next big thing we can do
+
+### Response
+
+Your log shows where each frame goes. A typical frame is about 50 ms, which is the 20 fps you see.
+
+| Per frame (typical) | Time | What it is |
+| --- | --- | --- |
+| OpenGL calls on the game thread | about 22 ms | about 1,700 draw calls take 16 ms, and about 28,000 other calls (state changes, uniforms, binds) take about 6 ms |
+| Waiting at the screen swap | about 2 ms | the GPU is not the limit and is mostly idle |
+| Everything else on the game thread | about 26 ms | the game's own work: scene walk, models, interfaces |
+
+So the GPU isn't the limit now. One thread does both the game's work and all the OpenGL translation, one after the other.
+
+**The next big step: put the OpenGL calls on their own thread.**
+
+-   **How it works:** the game thread would record its GL calls as a stream of commands, and a render thread would run them while the game thread builds the next frame. This is the same two-thread pipeline that helped the software renderer.
+-   **Estimate (not measured):** the frame would take about as long as the slower half, roughly 26 ms instead of 50. That is about 35–38 fps instead of about 20, if it works.
+-   **The hard parts:**
+    -   Calls that return something. Texture and buffer names can come from a pre-made pool, so those wouldn't wait.
+    -   The game's buffer mapping, where it writes straight into GPU buffers. That needs a careful copy-on-unmap.
+    -   The one pixel read-back per frame that forces a wait. I'd need to see what it's for.
+-   **Risk:** it's a big change that I can't test here. I'd build it as an off-by-default setting, and a bad build would fall back to the current GPU path.
+
+**A smaller step first, if you'd rather:**
+
+-   **What it does:** skip GL calls that repeat the same thing, such as binding the texture that's already bound or re-uploading an unchanged uniform. The picture stays identical.
+-   **Estimate:** it might save a few ms of the 6 ms of "other calls", so maybe 10% faster. It's safe, and I can do it in one build.
+
+**The game's own 26 ms** is spread across the scene walk, model preparation and script handling, with no single hotspot in the profile. That would be slow work, and a render thread helps more.
+
+**Dips:** a few readings fell to 6–11 fps with the same number of draw calls but 2–3 times the time per call. Something else was taking CPU at those moments. I haven't pinned down what.
+
+Do you want the render thread? I'd do the smaller call-skipping step first, since it's quick and also makes the render thread's job lighter.
+
+### Prompt
+
+Do the call-skipping step first. Then we can put the OpenGL calls on their own thread next
+
+### Response
+
+Still on the call-skipping step: the filter file and header are written. I'm now checking which GL calls the client uses so I can wire the filters into the generator.
+
+### Prompt
+
+Ok me and ChatGPT worked on things while you were gone. Review the attached chat and Agents.md in the repo. I'm not sure ChatGPT has been keeping Agents.md up to date. But I've posted our logs in the repo Logs. Review those and the changes made in the darkan-singleplayer branch and let's get started on the next steps
+
+### Response
+
+Got the Logs repo and the new branch state. ChatGPT already added its own state/uniform cache that overlaps what I was about to write, so I've set my version aside and I'm reviewing theirs and the logs first.
+
+Review done. The short version:
+
+-   **ChatGPT's changes are real.** The branch has its state cache and scalar-uniform cache, with GL timing switched off. Its numbers hold up: it now skips ~11k redundant calls per frame.
+-   **That bought no speed.** Build 193 gave 19.2–19.9 fps against ~20–21 before. This matches my estimate: those calls were cheap, so cutting them saves almost nothing.
+-   **Where the time goes** (from your `glprof` lines, per frame): `glDrawElements` ~13 ms (~11 µs per call), `glDrawArrays` ~2 ms, uniforms ~3 ms. That is ~18 ms of GL on the game thread, plus ~30 ms of the game's own work. The GPU is idle (swap wait ~2 ms).
+-   **Frame time follows draw count.** The 22.8 fps sample had 1,291 draws; the ~20 fps ones had ~1,600–2,000.
+-   **AGENTS.md is out of date.** It lacks the build 193 results, and it's a pile of appended paragraphs. I'll tidy it as part of this work.
+
+I'm dropping my own duplicate call filter. Next I'm adding cheap diagnostics (CPU time versus wall time on the game thread), then building the render thread. The render thread is the step we agreed on, and it's the only change I expect to pay off here.
+
+Rewrite the tail of AGENTS.md from "Profiling / settings" onward.
+
+Push builds on its own. Poll.
+
+Build 194 is ready with the render thread. I haven't run it, so I can't say yet whether it makes the game faster. The Android CI build compiled and packaged it, and I checked the C code with the host compiler.
+
+**Review of the other assistant's work**
+
+-   Its state and scalar-uniform caches are real. Build 193 skips about 11,000 redundant GL calls per frame.
+    
+-   They gave no speed-up: 19.2–19.9 fps against about 20–21 before. Those calls were cheap, so I dropped my own duplicate version.
+    
+-   The `glprof` lines in your logs show where the frame time goes, per frame:
+    
+    | Where | Time |
+    | --- | --- |
+    | `glDrawElements` | ~13 ms (~11 µs per call) |
+    | Other GL calls | ~5 ms |
+    | The game's own work | ~30 ms |
+    | Waiting for the screen | ~2 ms |
+    
+-   The GPU is mostly idle, and frame time tracks the number of draw calls.
+    
+-   The profiler also shows the game thread on one core at 1400 MHz, and the JIT compiler thread using about 43% of a core even a minute in.
+    
+-   `AGENTS.md` was a pile of appended notes missing the build 193 results. I rewrote that section and documented the render thread.
+    
+
+**Build 194** ([APK](https://github.com/Sammy-Salt/2012scape-mobile/releases/download/singleplayer-194/2012scape-singleplayer.apk), commit `a3c365913`)
+
+-   It adds a new setting, "GL on its own thread". It is off by default and only works with GPU drawing. It runs the GL calls on a second core while the game works out the next frame. The picture is unchanged, but the game shows one frame later.
+-   If it hits something it can't handle, it switches itself off and the log says why (a client-memory vertex array, for example).
+-   Calls that return values (`glGen*`, `glGet*`, `glReadPixels`, `glMapBuffer`) make the game wait for the GL thread. The log names the top three such calls per frame. If one of them is frequent, that is what we fix next.
+-   My estimate is up to about 30 fps, because the game's own ~30 ms per frame would then be the limit. That is a guess, not a measurement.
+
+**To test:** turn on GPU drawing, "GL on its own thread" and "Show performance stats", and leave "Profile the game" off. Run your usual stand-still then camera-spin test and upload the log. I'll compare it with build 193 using the `[gpu] perf:` lines, which now show game-thread and render-thread time per frame.
+
+### Prompt
+
+It loaded to the login screen but I couldn't login or even type anything(see attached video)
